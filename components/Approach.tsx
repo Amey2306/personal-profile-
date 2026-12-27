@@ -1,144 +1,181 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Cpu, Zap, Layers, Activity, PieChart, Search, Target, BarChart3, Rocket } from 'lucide-react';
+import {
+  Layers,
+  Activity,
+  Zap,
+  PieChart,
+  Search,
+  Target,
+  BarChart3,
+  Rocket,
+} from 'lucide-react';
+
+const PILLARS = [
+  {
+    icon: Layers,
+    eyebrow: 'Scale & Volume',
+    stat: '10+',
+    unit: 'Active Projects',
+    desc: 'Running simultaneous launches and sustenance cycles without losing precision—built around repeatable checklists and clean ownership.',
+    tags: ['Concurrent Ops', 'Launch Readiness'],
+    accent: 'amber' as const,
+  },
+  {
+    icon: Activity,
+    eyebrow: 'Resilience',
+    stat: '100%',
+    unit: 'Target Focus',
+    desc: 'A pragmatic, never-give-up mindset. When conventional channels plateau, I test creative, funnel, and automation workarounds backed by data.',
+    tags: ['Rapid Iteration', 'Problem Solving'],
+    accent: 'teal' as const,
+  },
+  {
+    icon: Zap,
+    eyebrow: 'MarTech & AI Architecture',
+    stat: 'AI-First',
+    unit: 'Workflow Stack',
+    desc: 'Bridging marketing and technology using Google Antigravity, AI Studio, N8N, Make.com, and Power Apps to remove repetitive manual bottlenecks.',
+    tags: ['Antigravity', 'N8N', 'Salesforce', 'HubSpot'],
+    accent: 'amber' as const,
+  },
+  {
+    icon: PieChart,
+    eyebrow: 'Decision Intelligence',
+    stat: 'BI-Driven',
+    unit: 'Reporting',
+    desc: 'Turning raw ad and CRM exports into clear Power BI, Tableau, and Looker Studio dashboards so budget shifts happen fast and confidently.',
+    tags: ['Power BI', 'Tableau', 'GA4', 'Excel Macros'],
+    accent: 'teal' as const,
+  },
+];
 
 const PROCESS_STEPS = [
-  { icon: Search, title: "Discovery", desc: "Deep dive into market dynamics and competitor landscapes." },
-  { icon: Target, title: "Strategy", desc: "Architecting multi-channel narratives that align with growth KPIs." },
-  { icon: BarChart3, title: "Execution", desc: "Precision deployment across high-intent digital channels." },
-  { icon: Rocket, title: "Scale", desc: "Iterative optimization to drive sustainable revenue growth." }
+  {
+    num: '01',
+    icon: Search,
+    title: 'Discovery',
+    desc: 'Audit micro-market demand, competitor positioning, and existing funnel leakage.',
+  },
+  {
+    num: '02',
+    icon: Target,
+    title: 'Strategy & Stack',
+    desc: 'Map channel mix, KPI targets, CRM routing, and AI workflows before launch.',
+  },
+  {
+    num: '03',
+    icon: BarChart3,
+    title: 'Execution & BI',
+    desc: 'Deploy campaigns with live dashboards tracking CPL, L2W, and booking velocity.',
+  },
+  {
+    num: '04',
+    icon: Rocket,
+    title: 'Scale & Automate',
+    desc: 'Double down on winning cohorts and automate reporting and lead follow-up.',
+  },
 ];
 
 export const Approach: React.FC = () => {
   return (
-    <section id="approach" className="py-32 bg-paper relative overflow-hidden border-t border-dark/5">
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="mb-32">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="flex items-center gap-4 mb-8"
-          >
-            <div className="w-12 h-px bg-gold"></div>
-            <span className="text-[10px] uppercase tracking-[0.4em] text-gold font-medium">Our Methodology</span>
-          </motion.div>
-          
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-5xl md:text-7xl serif font-light mb-10 text-dark leading-[1.1]"
-          >
-            Strategic <span className="italic text-gold">Philosophy</span> & <br />
-            Digital <span className="italic">Engineering</span>
-          </motion.h2>
-          
-          <p className="text-accent max-w-2xl text-lg font-light leading-relaxed text-balance">
-            Engineering digital ecosystems that drive sustainable revenue through 
-            a blend of advanced MarTech, data intelligence, and human-centric narratives.
+    <section
+      id="approach"
+      className="py-24 bg-canvas border-b border-line relative"
+    >
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-2xl mb-16">
+          <div className="eyebrow mb-4">
+            <span className="w-8 h-[1.5px] bg-amber-deep" />
+            <span>Methodology</span>
+          </div>
+          <h2 className="text-4xl sm:text-5xl font-bold text-ink tracking-tight leading-[1.08] mb-5">
+            Strategic <span className="serif italic font-medium text-amber-deep">Philosophy</span>{' '}
+            &amp; Marketing Engineering
+          </h2>
+          <p className="text-base sm:text-lg text-muted leading-relaxed text-balance">
+            Combining paid media discipline, executive analytics, and AI-powered
+            automation to turn marketing spend into measurable revenue.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-24 mb-32">
-          <div className="space-y-12">
-            {[
-              { 
-                icon: Layers, 
-                title: "Scale & Volume", 
-                stat: "10+", 
-                unit: "Active Threads",
-                desc: "Managing high-volume campaign cycles without compromising on precision. My workflow is optimized for concurrent project execution and rapid scaling."
-              },
-              { 
-                icon: Activity, 
-                title: "Resilience", 
-                stat: "100%", 
-                unit: "Commitment",
-                desc: "A relentless commitment to finding solutions. When traditional paths are blocked, I leverage data-driven workarounds to ensure targets are met."
-              }
-            ].map((item, idx) => (
-              <motion.div 
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="group flex gap-8 p-8 hover:bg-white transition-all duration-500 border border-transparent hover:border-dark/5"
-              >
-                <div className="flex-shrink-0 w-16 h-16 border border-dark/5 flex items-center justify-center text-gold group-hover:bg-dark group-hover:text-white transition-all duration-500">
-                  <item.icon size={24} strokeWidth={1.5} />
-                </div>
-                <div>
-                  <h3 className="text-xs font-medium uppercase tracking-[0.2em] text-accent mb-4">{item.title}</h3>
-                  <div className="text-4xl serif font-light text-dark mb-4">
-                    {item.stat} <span className="text-sm italic text-gold">{item.unit}</span>
+        <div className="grid md:grid-cols-2 gap-6 mb-16">
+          {PILLARS.map((item, idx) => (
+            <motion.div
+              key={item.eyebrow}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: idx * 0.06 }}
+              className="editorial-card editorial-card-hover p-8 flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-start justify-between gap-4 mb-6">
+                  <div
+                    className={`w-12 h-12 rounded-2xl flex items-center justify-center ${
+                      item.accent === 'teal'
+                        ? 'bg-teal-soft text-teal-deep'
+                        : 'bg-amber-soft text-amber-deep'
+                    }`}
+                  >
+                    <item.icon size={22} strokeWidth={1.75} />
                   </div>
-                  <p className="text-sm text-accent leading-relaxed font-light max-w-md">
-                    {item.desc}
-                  </p>
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-subtle">
+                    {item.eyebrow}
+                  </span>
                 </div>
-              </motion.div>
-            ))}
-          </div>
 
-          <div className="grid grid-cols-1 gap-12">
-            {[
-              {
-                icon: Zap,
-                title: "Architecture",
-                desc: "Bridging the gap between marketing and technology. Architecting custom stacks that automate growth and provide predictive insights.",
-                tags: ['Power Apps', 'Google AI', 'Salesforce', 'HubSpot']
-              },
-              {
-                icon: PieChart,
-                title: "Intelligence",
-                desc: "Transforming raw data into actionable intelligence. Utilizing BI tools to visualize performance and steer strategic decisions.",
-                tags: ['Power BI', 'Looker Studio', 'Media Planning']
-              }
-            ].map((item, idx) => (
-              <motion.div 
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 + idx * 0.1 }}
-                className="p-10 bg-white border border-dark/5 shadow-sm hover:shadow-2xl hover:shadow-dark/5 transition-all duration-700"
-              >
-                <div className="flex items-center gap-4 mb-8">
-                  <item.icon size={20} className="text-gold" strokeWidth={1.5} />
-                  <h3 className="text-xs font-medium uppercase tracking-[0.2em] text-dark">{item.title}</h3>
+                <div className="flex items-baseline gap-2.5 mb-3">
+                  <span className="text-3xl sm:text-4xl font-bold tracking-tight text-ink">
+                    {item.stat}
+                  </span>
+                  <span
+                    className={`serif italic text-lg ${
+                      item.accent === 'teal' ? 'text-teal-deep' : 'text-amber-deep'
+                    }`}
+                  >
+                    {item.unit}
+                  </span>
                 </div>
-                <p className="text-sm text-accent mb-8 leading-relaxed font-light">
+
+                <p className="text-sm text-muted leading-relaxed mb-6">
                   {item.desc}
                 </p>
-                <div className="flex flex-wrap gap-3">
-                  {item.tags.map((tag) => (
-                    <span key={tag} className="px-4 py-1.5 bg-dark/5 text-[9px] uppercase tracking-widest text-accent font-medium">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {item.tags.map((tag) => (
+                  <span key={tag} className="chip-tag">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+          ))}
         </div>
 
-        {/* Process Timeline */}
-        <div className="border-t border-dark/5 pt-24">
-          <div className="grid md:grid-cols-4 gap-12">
+        {/* 4-Step Process Bar */}
+        <div className="editorial-card p-8 sm:p-10 bg-stone/60">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {PROCESS_STEPS.map((step, idx) => (
-              <motion.div 
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
+              <motion.div
+                key={step.num}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
                 className="relative"
               >
-                <div className="text-[10px] font-medium text-gold mb-6 tracking-[0.3em]">0{idx + 1}</div>
-                <h4 className="text-lg serif font-light text-dark mb-4">{step.title}</h4>
-                <p className="text-xs text-accent leading-relaxed font-light">{step.desc}</p>
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="font-mono text-xs font-semibold text-amber-deep bg-amber-soft px-2.5 py-1 rounded-md">
+                    {step.num}
+                  </span>
+                  <step.icon size={16} className="text-teal-deep" />
+                </div>
+                <h3 className="text-base font-bold text-ink mb-2">
+                  {step.title}
+                </h3>
+                <p className="text-sm text-muted leading-relaxed">{step.desc}</p>
               </motion.div>
             ))}
           </div>

@@ -1,84 +1,82 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { SKILLS } from '../constants';
-import { Megaphone, BarChart3, TrendingUp, Target, ShieldCheck, Cpu, Zap, Globe } from 'lucide-react';
+import { Megaphone, BarChart3, TrendingUp, Sparkles, Cpu } from 'lucide-react';
+import { SKILLS, PROFICIENCY_METRICS } from '../constants';
 
-const iconMap: Record<string, React.ElementType> = {
-  Megaphone: Megaphone,
+const ICON_MAP = {
+  Megaphone,
   BarChart: BarChart3,
-  TrendingUp: TrendingUp,
+  TrendingUp,
+  Sparkles,
 };
 
 export const Skills: React.FC = () => {
   return (
-    <section id="skills" className="py-32 bg-dark relative overflow-hidden border-t border-white/5">
-      {/* Background Glows */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-gold/5 rounded-full blur-[120px] pointer-events-none"></div>
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-neon-blue/5 rounded-full blur-[120px] pointer-events-none"></div>
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="mb-24">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="flex items-center gap-4 mb-8"
-          >
-            <div className="w-12 h-px bg-gold"></div>
-            <span className="text-[10px] uppercase tracking-[0.5em] text-gold font-bold">Capabilities</span>
-          </motion.div>
-          
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-5xl md:text-8xl font-bold text-white mb-10 leading-[1.1] tracking-tighter"
-          >
-            Technical <span className="text-white/20">Proficiency</span>
-          </motion.h2>
-          
-          <p className="text-accent/50 max-w-2xl text-lg font-light leading-relaxed">
-            A curated selection of digital marketing and technical expertise 
-            refined through years of high-impact campaign execution.
+    <section
+      id="skills"
+      className="py-24 bg-stone/55 border-b border-line relative"
+    >
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-2xl mb-14">
+          <div className="eyebrow-teal mb-4">
+            <span className="w-8 h-[1.5px] bg-teal-deep" />
+            <span>Capabilities</span>
+          </div>
+          <h2 className="text-4xl sm:text-5xl font-bold text-ink tracking-tight leading-[1.08] mb-4">
+            Technical <span className="serif italic font-medium text-teal-deep">Proficiency</span>{' '}
+            &amp; Tooling
+          </h2>
+          <p className="text-base text-muted leading-relaxed">
+            A balanced stack spanning paid acquisition, data analytics, executive
+            dashboards, CRM ops, and AI-assisted building with Google Antigravity.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-20 items-start">
-          {/* Left Column: Categories */}
-          <div className="space-y-8">
+        <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-8 items-start">
+          {/* 4 Domain Cards */}
+          <div className="grid sm:grid-cols-2 gap-6">
             {SKILLS.map((category, idx) => {
-              const Icon = iconMap[category.icon] || Target;
+              const Icon = ICON_MAP[category.icon];
+              const badgeStyle =
+                category.accent === 'teal'
+                  ? 'bg-teal-soft text-teal-deep'
+                  : category.accent === 'amber'
+                  ? 'bg-amber-soft text-amber-deep'
+                  : 'bg-ink text-canvas';
 
               return (
-                <motion.div 
+                <motion.div
                   key={category.title}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.1 }}
-                  className="group p-8 glass-card rounded-[30px] border-white/5 hover:border-gold/20"
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.4, delay: idx * 0.06 }}
+                  className="editorial-card editorial-card-hover p-7"
                 >
-                  <div className="flex items-center gap-6 mb-8">
-                    <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-dark transition-all duration-500">
-                      <Icon size={24} strokeWidth={1.5} />
+                  <div className="flex items-center gap-4 mb-5">
+                    <div
+                      className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${badgeStyle}`}
+                    >
+                      <Icon size={20} strokeWidth={1.75} />
                     </div>
                     <div>
-                      <h3 className="text-sm font-bold text-white uppercase tracking-[0.3em]">
+                      <h3 className="text-base font-bold text-ink leading-tight">
                         {category.title}
                       </h3>
-                      <p className="text-[10px] text-accent/40 uppercase tracking-widest mt-1">Core Domain</p>
+                      <p className="text-xs text-subtle mt-0.5">
+                        {category.subtitle}
+                      </p>
                     </div>
                   </div>
-                  
-                  <div className="grid grid-cols-2 gap-4">
-                    {category.skills.map((skill, sIdx) => (
-                      <div 
+
+                  <div className="flex flex-wrap gap-2">
+                    {category.skills.map((skill) => (
+                      <span
                         key={skill}
-                        className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/5 hover:bg-white/5 transition-colors"
+                        className="px-3 py-1.5 rounded-lg bg-canvas border border-line text-xs font-medium text-ink"
                       >
-                        <Zap size={10} className="text-gold/50" />
-                        <span className="text-[10px] text-accent/80 uppercase tracking-widest font-medium">{skill}</span>
-                      </div>
+                        {skill}
+                      </span>
                     ))}
                   </div>
                 </motion.div>
@@ -86,60 +84,55 @@ export const Skills: React.FC = () => {
             })}
           </div>
 
-          {/* Right Column: Visual Progress Bars (Futuristic) */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="glass-card rounded-[40px] p-12 border-white/5"
+          {/* Proficiency Bars (Explicit static Tailwind classes so every bar renders!) */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, delay: 0.1 }}
+            className="editorial-card p-8 lg:sticky lg:top-24"
           >
-            <div className="flex items-center gap-4 mb-12">
-              <Cpu size={20} className="text-neon-blue" />
-              <h3 className="text-xs font-bold text-white uppercase tracking-[0.4em]">Performance Metrics</h3>
+            <div className="flex items-center gap-3 mb-7 pb-5 border-b border-line">
+              <div className="w-10 h-10 rounded-xl bg-teal-soft text-teal-deep flex items-center justify-center">
+                <Cpu size={18} />
+              </div>
+              <div>
+                <h3 className="text-base font-bold text-ink">
+                  Core Strengths Snapshot
+                </h3>
+                <p className="text-xs text-subtle">
+                  Relative hands-on mastery across disciplines
+                </p>
+              </div>
             </div>
 
-            <div className="space-y-12">
-              {[
-                { name: 'Performance Marketing', level: 95, color: 'gold' },
-                { name: 'MarTech Automation', level: 90, color: 'neon-blue' },
-                { name: 'Data Analytics', level: 85, color: 'neon-purple' },
-                { name: 'Creative Strategy', level: 88, color: 'gold' },
-                { name: 'Project Management', level: 92, color: 'neon-blue' }
-              ].map((metric, mIdx) => (
-                <div key={metric.name} className="space-y-4">
-                  <div className="flex justify-between items-end">
-                    <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-white/60">{metric.name}</span>
-                    <span className="text-[10px] font-mono text-white/40">{metric.level}%</span>
+            <div className="space-y-6">
+              {PROFICIENCY_METRICS.map((metric, idx) => (
+                <div key={metric.name}>
+                  <div className="flex items-baseline justify-between gap-2 mb-1">
+                    <span className="text-sm font-semibold text-ink">
+                      {metric.name}
+                    </span>
+                    <span className="text-xs font-mono font-semibold text-muted">
+                      {metric.level}%
+                    </span>
                   </div>
-                  <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden relative">
-                    <motion.div 
+                  <p className="text-[11px] text-subtle mb-2.5">{metric.label}</p>
+                  <div className="h-2.5 w-full rounded-full bg-stone overflow-hidden">
+                    <motion.div
                       initial={{ width: 0 }}
                       whileInView={{ width: `${metric.level}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 2, ease: "circOut", delay: mIdx * 0.1 }}
-                      className={`h-full rounded-full relative bg-${metric.color} neon-glow-${metric.color === 'gold' ? 'gold' : 'blue'}`}
-                    >
-                      <motion.div 
-                        animate={{ x: ['-100%', '200%'] }}
-                        transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-                        className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
-                      />
-                    </motion.div>
+                      viewport={{ once: true, amount: 0.3 }}
+                      transition={{
+                        duration: 0.85,
+                        delay: idx * 0.08,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
+                      className={`h-full rounded-full ${metric.colorClass}`}
+                    />
                   </div>
                 </div>
               ))}
-            </div>
-
-            <div className="mt-16 pt-12 border-t border-white/5 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <Globe size={14} className="text-accent/40" />
-                <span className="text-[9px] uppercase tracking-widest text-accent/40 font-bold">Global Standards</span>
-              </div>
-              <div className="flex gap-2">
-                {[1, 2, 3, 4, 5].map(i => (
-                  <div key={i} className={`w-1 h-1 rounded-full ${i <= 4 ? 'bg-gold' : 'bg-white/10'}`}></div>
-                ))}
-              </div>
             </div>
           </motion.div>
         </div>

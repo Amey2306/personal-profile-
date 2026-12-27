@@ -1,39 +1,44 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Send, MessageSquare, Sparkles, Bot, User } from 'lucide-react';
+import { X, Send, MessageSquare, Bot, User } from 'lucide-react';
 import { chatWithAmeyAI } from '../services/geminiService';
 import { ChatMessage } from '../types';
 
 export const AIChat: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'model', text: "Welcome. I am Amey's digital assistant. How can I help you explore his strategic expertise today?" }
+    {
+      role: 'model',
+      text: "Hi! I'm Amey's portfolio assistant. Ask me about his campaigns, Power BI/Tableau dashboards, or Antigravity AI workflows.",
+    },
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
-
   useEffect(() => {
-    scrollToBottom();
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isOpen]);
 
   const handleSend = async () => {
     if (!input.trim() || isLoading) return;
-
     const userText = input.trim();
     setInput('');
-    setMessages(prev => [...prev, { role: 'user', text: userText }]);
+    setMessages((prev) => [...prev, { role: 'user', text: userText }]);
     setIsLoading(true);
 
     try {
       const responseText = await chatWithAmeyAI(userText);
-      setMessages(prev => [...prev, { role: 'model', text: responseText }]);
-    } catch (error) {
-      setMessages(prev => [...prev, { role: 'model', text: "Connection interrupted. Please try again.", isError: true }]);
+      setMessages((prev) => [...prev, { role: 'model', text: responseText }]);
+    } catch {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'model',
+          text: 'Connection interrupted. Please try again or email Amey directly.',
+          isError: true,
+        },
+      ]);
     } finally {
       setIsLoading(false);
     }
@@ -47,129 +52,112 @@ export const AIChat: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-8 right-8 z-50 flex flex-col items-end">
+    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            initial={{ opacity: 0, scale: 0.95, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="mb-6 w-[90vw] max-w-[350px] sm:w-[400px] bg-dark/90 backdrop-blur-2xl border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col h-[550px] rounded-3xl"
+            exit={{ opacity: 0, scale: 0.95, y: 16 }}
+            transition={{ duration: 0.2 }}
+            className="mb-4 w-[90vw] max-w-[360px] h-[500px] bg-surface border border-line rounded-3xl shadow-[0_20px_50px_-12px_rgba(24,23,21,0.18)] flex flex-col overflow-hidden"
           >
-            {/* Header */}
-            <div className="bg-white/5 p-6 border-b border-white/10 flex justify-between items-center relative overflow-hidden">
-              <div className="absolute inset-0 bg-futuristic-gradient opacity-10 pointer-events-none"></div>
-              <div className="flex items-center gap-4 relative z-10">
-                <div className="w-10 h-10 rounded-xl bg-gold/20 flex items-center justify-center text-gold shadow-[0_0_15px_rgba(245,158,11,0.2)]">
+            <div className="px-5 py-4 bg-canvas border-b border-line flex justify-between items-center">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-xl bg-amber-soft text-amber-deep flex items-center justify-center">
                   <Bot size={18} />
                 </div>
                 <div>
-                  <h3 className="text-[10px] font-bold text-white uppercase tracking-[0.3em]">Digital Concierge</h3>
-                  <div className="flex items-center gap-2 mt-1">
-                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></div>
-                    <p className="text-[8px] text-accent/40 uppercase tracking-widest">Strategic Intelligence Active</p>
-                  </div>
+                  <h3 className="text-xs font-bold text-ink uppercase tracking-[0.14em]">
+                    Portfolio Assistant
+                  </h3>
+                  <p className="text-[11px] text-subtle">
+                    Powered by Gemini when configured
+                  </p>
                 </div>
               </div>
-              <button 
+              <button
+                type="button"
+                aria-label="Close assistant"
                 onClick={() => setIsOpen(false)}
-                className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 text-accent/40 hover:text-white transition-all relative z-10"
+                className="w-8 h-8 rounded-full hover:bg-stone flex items-center justify-center text-muted hover:text-ink transition-colors cursor-pointer"
               >
                 <X size={16} />
               </button>
             </div>
 
-            {/* Messages Area */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-6 scrollbar-hide bg-transparent">
+            <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-canvas/40">
               {messages.map((msg, idx) => (
-                <motion.div 
-                  initial={{ opacity: 0, y: 10, x: msg.role === 'user' ? 10 : -10 }}
-                  animate={{ opacity: 1, y: 0, x: 0 }}
-                  key={idx} 
-                  className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                <div
+                  key={idx}
+                  className={`flex ${
+                    msg.role === 'user' ? 'justify-end' : 'justify-start'
+                  }`}
                 >
-                  <div className={`flex gap-3 max-w-[90%] ${msg.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
-                    <div className={`w-8 h-8 rounded-lg flex-shrink-0 flex items-center justify-center ${msg.role === 'user' ? 'bg-white/10 text-white' : 'bg-gold/10 text-gold'}`}>
-                      {msg.role === 'user' ? <User size={14} /> : <Bot size={14} />}
+                  <div
+                    className={`flex gap-2.5 max-w-[88%] ${
+                      msg.role === 'user' ? 'flex-row-reverse' : 'flex-row'
+                    }`}
+                  >
+                    <div
+                      className={`w-7 h-7 rounded-lg shrink-0 flex items-center justify-center ${
+                        msg.role === 'user'
+                          ? 'bg-ink text-canvas'
+                          : 'bg-teal-soft text-teal-deep'
+                      }`}
+                    >
+                      {msg.role === 'user' ? <User size={13} /> : <Bot size={13} />}
                     </div>
-                    <div 
-                      className={`p-4 text-sm leading-relaxed font-medium ${
-                        msg.role === 'user' 
-                          ? 'bg-white text-dark rounded-2xl rounded-tr-none shadow-xl' 
-                          : 'bg-white/5 border border-white/10 text-white rounded-2xl rounded-tl-none'
+                    <div
+                      className={`px-3.5 py-2.5 text-sm leading-relaxed rounded-2xl ${
+                        msg.role === 'user'
+                          ? 'bg-ink text-canvas rounded-tr-sm'
+                          : 'bg-surface border border-line text-ink rounded-tl-sm'
                       }`}
                     >
                       {msg.text}
                     </div>
                   </div>
-                </motion.div>
+                </div>
               ))}
               {isLoading && (
-                <div className="flex justify-start">
-                  <div className="flex gap-3 max-w-[90%]">
-                    <div className="w-8 h-8 rounded-lg bg-gold/10 text-gold flex items-center justify-center">
-                      <Bot size={14} />
-                    </div>
-                    <div className="bg-white/5 border border-white/10 p-4 rounded-2xl rounded-tl-none flex items-center gap-3">
-                      <div className="flex gap-1">
-                        <motion.div animate={{ opacity: [0.3, 1, 0.3] }} transition={{ repeat: Infinity, duration: 1 }} className="w-1.5 h-1.5 bg-gold rounded-full" />
-                        <motion.div animate={{ opacity: [0.3, 1, 0.3] }} transition={{ repeat: Infinity, duration: 1, delay: 0.2 }} className="w-1.5 h-1.5 bg-gold rounded-full" />
-                        <motion.div animate={{ opacity: [0.3, 1, 0.3] }} transition={{ repeat: Infinity, duration: 1, delay: 0.4 }} className="w-1.5 h-1.5 bg-gold rounded-full" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <div className="text-xs text-subtle pl-9">Thinking...</div>
               )}
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Input Area */}
-            <div className="p-6 bg-white/5 border-t border-white/10">
-              <div className="relative flex items-center gap-3">
-                <input
-                  type="text"
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  onKeyDown={handleKeyDown}
-                  placeholder="Inquire about Amey's expertise..."
-                  className="flex-1 bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white focus:outline-none focus:border-gold/50 transition-all text-xs font-medium placeholder:text-accent/30 shadow-inner"
-                />
-                <button
-                  onClick={handleSend}
-                  disabled={isLoading || !input.trim()}
-                  className="w-12 h-12 rounded-2xl bg-white text-dark flex items-center justify-center disabled:opacity-30 hover:bg-gold hover:text-dark transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)] active:scale-95"
-                >
-                  <Send size={16} />
-                </button>
-              </div>
+            <div className="p-3.5 bg-surface border-t border-line flex items-center gap-2">
+              <input
+                type="text"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={handleKeyDown}
+                placeholder="Ask about skills, dashboards, AI..."
+                className="flex-1 rounded-full bg-canvas border border-line px-4 py-2.5 text-sm text-ink placeholder:text-subtle/70 focus:outline-none focus:border-amber-deep"
+              />
+              <button
+                type="button"
+                aria-label="Send message"
+                onClick={handleSend}
+                disabled={isLoading || !input.trim()}
+                className="w-10 h-10 rounded-full bg-ink text-canvas flex items-center justify-center disabled:opacity-35 hover:bg-amber-deep transition-colors cursor-pointer shrink-0"
+              >
+                <Send size={15} />
+              </button>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Launcher Button */}
       <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
+        type="button"
+        aria-label={isOpen ? 'Close chat assistant' : 'Open chat assistant'}
+        whileHover={{ scale: 1.04 }}
+        whileTap={{ scale: 0.96 }}
         onClick={() => setIsOpen(!isOpen)}
-        className="w-16 h-16 bg-white text-dark flex items-center justify-center shadow-[0_0_30px_rgba(255,255,255,0.2)] relative z-50 group rounded-2xl overflow-hidden"
+        className="w-14 h-14 rounded-full bg-ink text-canvas shadow-[0_10px_30px_-8px_rgba(24,23,21,0.35)] flex items-center justify-center hover:bg-amber-deep transition-colors cursor-pointer"
       >
-        <AnimatePresence mode='wait'>
-          {isOpen ? (
-             <X size={24} key="close" className="relative z-10" />
-          ) : (
-             <MessageSquare size={24} key="open" className="relative z-10" />
-          )}
-        </AnimatePresence>
-        
-        {/* Subtle Glow */}
-        <div className="absolute inset-0 bg-gold translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
-        
-        {/* Pulse effect when closed */}
-        {!isOpen && (
-          <div className="absolute inset-0 border-2 border-white/50 rounded-2xl animate-ping opacity-20"></div>
-        )}
+        {isOpen ? <X size={22} /> : <MessageSquare size={22} />}
       </motion.button>
     </div>
   );

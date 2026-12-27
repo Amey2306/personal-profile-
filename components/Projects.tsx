@@ -1,55 +1,55 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowUpRight, MapPin, ExternalLink } from 'lucide-react';
 import { PROJECTS } from '../constants';
-import { ExternalLink, ArrowUpRight, Plus, Globe, Github, ArrowRight } from 'lucide-react';
 
-const CATEGORIES = ['All', 'Real Estate', 'E-commerce', 'Tech', 'Strategy'];
+const CATEGORIES = [
+  'All',
+  'Godrej Properties',
+  'Mahindra Lifespaces',
+  'Plotted & MMR',
+  'AI & SaaS',
+] as const;
 
 export const Projects: React.FC = () => {
-  const [activeCategory, setActiveCategory] = useState('All');
+  const [activeCategory, setActiveCategory] = useState<string>('All');
 
-  const filteredProjects = activeCategory === 'All' 
-    ? PROJECTS 
-    : PROJECTS.filter(p => p.tags.some(tag => tag.toLowerCase().includes(activeCategory.toLowerCase())));
+  const filteredProjects =
+    activeCategory === 'All'
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.category === activeCategory);
 
   return (
-    <section id="projects" className="py-32 bg-dark relative overflow-hidden border-t border-white/5">
-      {/* Background Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] bg-gold/5 rounded-full blur-[200px] pointer-events-none"></div>
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="flex flex-col lg:flex-row justify-between items-end mb-24 gap-12">
+    <section
+      id="projects"
+      className="py-24 bg-stone/55 border-b border-line relative"
+    >
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
           <div className="max-w-2xl">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="flex items-center gap-4 mb-8"
-            >
-              <div className="w-12 h-px bg-gold"></div>
-              <span className="text-[10px] uppercase tracking-[0.5em] text-gold font-bold">Portfolio</span>
-            </motion.div>
-            
-            <motion.h2 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-5xl md:text-8xl font-bold text-white mb-10 tracking-tighter"
-            >
-              Selected <span className="text-white/20">Works</span>
-            </motion.h2>
+            <div className="eyebrow-teal mb-4">
+              <span className="w-8 h-[1.5px] bg-teal-deep" />
+              <span>Portfolio Showcase</span>
+            </div>
+            <h2 className="text-4xl sm:text-5xl font-bold text-ink tracking-tight leading-[1.08] mb-3">
+              Featured <span className="serif italic font-medium text-teal-deep">Projects</span>
+            </h2>
+            <p className="text-base text-muted leading-relaxed">
+              Real-estate launches, sustenance portfolios, and MMR plotted developments
+              across Godrej Properties and Mahindra Lifespaces—plus AI &amp; SaaS work.
+            </p>
           </div>
 
-          {/* Futuristic Tabs */}
-          <div className="flex p-1 bg-white/5 rounded-2xl backdrop-blur-xl border border-white/10">
+          <div className="inline-flex flex-wrap p-1 rounded-2xl bg-surface border border-line self-start lg:self-auto">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
+                type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`px-8 py-3 rounded-xl text-[10px] uppercase tracking-[0.2em] font-bold transition-all duration-500 ${
-                  activeCategory === cat 
-                    ? 'bg-gold text-dark shadow-[0_0_20px_rgba(245,158,11,0.3)]' 
-                    : 'text-white/40 hover:text-white'
+                className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                  activeCategory === cat
+                    ? 'bg-ink text-canvas shadow-sm'
+                    : 'text-muted hover:text-ink'
                 }`}
               >
                 {cat}
@@ -58,69 +58,85 @@ export const Projects: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => (
-              <motion.div
+              <motion.article
                 key={project.title}
                 layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="group relative"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: 0.3, delay: index * 0.04 }}
+                className="editorial-card editorial-card-hover overflow-hidden flex flex-col"
               >
-                <div className="glass-card rounded-[40px] overflow-hidden border-white/5 h-full flex flex-col">
-                  {/* Image Container */}
-                  <div className="relative h-72 overflow-hidden">
-                    <img 
-                      src={project.image} 
-                      alt={project.title}
-                      className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-110"
-                      referrerPolicy="no-referrer"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent opacity-80"></div>
-                    
-                    {/* Floating Badge */}
-                    <div className="absolute top-6 right-6 glass-pill py-2 px-4 border-white/10">
-                      <ArrowUpRight size={14} className="text-gold" />
-                    </div>
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone">
+                  <img
+                    src={project.image}
+                    alt={`${project.title} — ${project.location}`}
+                    loading="lazy"
+                    onError={(e) => {
+                      if (e.currentTarget.src !== project.fallbackImage) {
+                        e.currentTarget.src = project.fallbackImage;
+                      }
+                    }}
+                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                  />
+                  <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/92 backdrop-blur-sm border border-line text-[10px] font-semibold uppercase tracking-[0.1em] text-ink">
+                    {project.developer}
+                  </span>
+                </div>
+
+                <div className="p-6 flex-1 flex flex-col">
+                  <div className="flex items-center gap-1.5 text-[11px] text-subtle font-medium mb-2">
+                    <MapPin size={12} className="text-teal-deep shrink-0" />
+                    <span className="truncate">{project.location}</span>
                   </div>
 
-                  {/* Content */}
-                  <div className="p-10 flex-1 flex flex-col">
-                    <div className="flex flex-wrap gap-3 mb-8">
-                      {project.tags.map(tag => (
-                        <span key={tag} className="text-[8px] uppercase tracking-widest text-gold/60 font-bold px-3 py-1 bg-gold/5 border border-gold/10 rounded-full">
+                  <div className="flex items-start justify-between gap-3 mb-3">
+                    <h3 className="text-lg font-bold text-ink tracking-tight leading-snug">
+                      {project.title}
+                    </h3>
+                  </div>
+
+                  <span className="inline-flex self-start px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/70 font-mono text-[11px] font-semibold mb-3">
+                    {project.impact}
+                  </span>
+
+                  <p className="text-sm text-muted leading-relaxed mb-5 flex-1">
+                    {project.description}
+                  </p>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-line">
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.tags.slice(0, 2).map((tag) => (
+                        <span key={tag} className="chip-tag">
                           {tag}
                         </span>
                       ))}
                     </div>
-                    
-                    <h3 className="text-2xl font-bold text-white mb-6 group-hover:text-gold transition-colors duration-500 tracking-tight">
-                      {project.title}
-                    </h3>
-                    
-                    <p className="text-accent/50 text-sm leading-relaxed font-light mb-10 flex-1">
-                      {project.description}
-                    </p>
-
-                    <div className="flex items-center justify-between pt-8 border-t border-white/5">
-                      <div className="flex gap-4">
-                        <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-accent/40 hover:text-gold transition-colors cursor-pointer">
-                          <Globe size={14} />
-                        </div>
-                        <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-accent/40 hover:text-gold transition-colors cursor-pointer">
-                          <Github size={14} />
-                        </div>
-                      </div>
-                      <button className="text-[9px] uppercase tracking-[0.3em] font-bold text-white/40 group-hover:text-gold transition-colors flex items-center gap-2">
-                        Case Study <ArrowRight size={12} />
-                      </button>
+                    <div className="flex items-center gap-3 shrink-0">
+                      {project.officialUrl && (
+                        <a
+                          href={project.officialUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-deep hover:text-ink transition-colors"
+                          title={`Official page for ${project.title}`}
+                        >
+                          Official <ExternalLink size={12} />
+                        </a>
+                      )}
+                      <a
+                        href={project.link}
+                        className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-ink hover:text-amber-deep transition-colors"
+                      >
+                        Details <ArrowUpRight size={13} />
+                      </a>
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </motion.article>
             ))}
           </AnimatePresence>
         </div>

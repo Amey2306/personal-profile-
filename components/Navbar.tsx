@@ -1,161 +1,150 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
-import { Menu, X, ArrowRight, Zap } from 'lucide-react';
+import { Menu, X, ArrowRight } from 'lucide-react';
+import { PROFILE } from '../constants';
+
+const NAV_LINKS = [
+  { name: 'About', href: '#about' },
+  { name: 'Approach', href: '#approach' },
+  { name: 'Dashboards', href: '#dashboards' },
+  { name: 'AI & Antigravity', href: '#ailab' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'Journey', href: '#experience' },
+  { name: 'Projects', href: '#projects' },
+];
 
 export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
+    stiffness: 140,
     damping: 30,
-    restDelta: 0.001
+    restDelta: 0.001,
   });
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
+    const handleScroll = () => setScrolled(window.scrollY > 24);
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Approach', href: '#approach' },
-    { name: 'Reports', href: '#reports' },
-    { name: 'AI Lab', href: '#ailab' },
-    { name: 'Capabilities', href: '#skills' },
-    { name: 'Journey', href: '#experience' },
-    { name: 'Portfolio', href: '#projects' },
-  ];
-
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
     e.preventDefault();
     setMobileMenuOpen(false);
-    
     const element = document.querySelector(href);
     if (element) {
-      const offsetTop = element.getBoundingClientRect().top + window.pageYOffset;
+      const offsetTop =
+        element.getBoundingClientRect().top + window.pageYOffset;
       window.scrollTo({
-        top: offsetTop - 80,
-        behavior: 'smooth'
+        top: offsetTop - 72,
+        behavior: 'smooth',
       });
       window.history.pushState(null, '', href);
     }
   };
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${
-        scrolled ? 'bg-dark/80 backdrop-blur-xl border-b border-white/5 py-4 shadow-2xl' : 'bg-transparent py-10'
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'bg-canvas/90 backdrop-blur-md border-b border-line py-3.5 shadow-[0_4px_20px_-12px_rgba(24,23,21,0.08)]'
+          : 'bg-canvas/70 backdrop-blur-sm py-5 border-b border-transparent'
       }`}
     >
-      {/* Scroll Progress Bar */}
       <motion.div
-        className="absolute top-0 left-0 right-0 h-[2px] bg-gold origin-left z-[60] neon-glow-gold"
+        className="absolute top-0 left-0 right-0 h-[2px] bg-amber-warm origin-left z-[60]"
         style={{ scaleX }}
       />
 
-      <div className="container mx-auto px-6 flex justify-between items-center">
-        {/* Logo */}
-        <a 
-          href="#about" 
+      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center gap-6">
+        <a
+          href="#about"
           onClick={(e) => handleNavClick(e, '#about')}
-          className="relative group z-50"
+          className="flex items-center gap-3 group shrink-0"
         >
-           <div className="flex items-center gap-4">
-             <div className="text-2xl font-bold text-white tracking-tighter group-hover:text-gold transition-colors duration-500">AMEY</div>
-             <div className="w-px h-6 bg-white/10"></div>
-             <div className="text-[9px] font-bold text-accent/40 tracking-[0.4em] uppercase">Strategist</div>
-           </div>
+          <span className="w-8 h-8 rounded-lg bg-ink text-canvas flex items-center justify-center font-serif italic text-lg font-semibold group-hover:bg-amber-deep transition-colors">
+            A
+          </span>
+          <div className="flex flex-col leading-none">
+            <span className="text-sm font-bold tracking-tight text-ink">
+              {PROFILE.name}
+            </span>
+            <span className="text-[10px] uppercase tracking-[0.2em] text-subtle mt-0.5">
+              MarTech &amp; AI
+            </span>
+          </div>
         </a>
 
-        {/* Desktop Menu */}
-        <div className="hidden lg:flex items-center space-x-12">
-          {navLinks.map((link) => (
+        <nav className="hidden lg:flex items-center gap-7" aria-label="Primary">
+          {NAV_LINKS.map((link) => (
             <a
               key={link.name}
               href={link.href}
               onClick={(e) => handleNavClick(e, link.href)}
-              className="text-[10px] font-bold uppercase tracking-[0.3em] text-accent/60 hover:text-white transition-all relative group cursor-pointer"
+              className="text-xs font-medium text-muted hover:text-ink transition-colors relative group whitespace-nowrap"
             >
               {link.name}
-              <span className="absolute -bottom-1 left-0 w-0 h-px bg-gold transition-all duration-500 group-hover:w-full neon-glow-gold"></span>
+              <span className="absolute -bottom-1 left-0 w-0 h-[1.5px] bg-amber-deep transition-all duration-300 group-hover:w-full" />
             </a>
           ))}
-          <a
-             href="#contact"
-             onClick={(e) => handleNavClick(e, '#contact')}
-             className="group flex items-center gap-3 px-8 py-3 bg-white text-dark text-[10px] uppercase tracking-[0.3em] hover:bg-gold hover:text-dark transition-all duration-500 font-bold rounded-xl shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(245,158,11,0.3)]"
-          >
-            Connect <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
-          </a>
-        </div>
+        </nav>
 
-        {/* Mobile Toggle */}
-        <button
-          className="lg:hidden text-white p-2 z-50 relative group"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        >
-          <div className="w-6 h-5 flex flex-col justify-between items-end">
-            <motion.span 
-              animate={mobileMenuOpen ? { rotate: 45, y: 9, width: '100%', backgroundColor: '#f59e0b' } : { rotate: 0, y: 0, width: '100%', backgroundColor: '#ffffff' }}
-              className="h-px block transition-all duration-500"
-            />
-            <motion.span 
-              animate={mobileMenuOpen ? { opacity: 0 } : { opacity: 1, width: '70%', backgroundColor: '#ffffff' }}
-              className="h-px block transition-all duration-500"
-            />
-            <motion.span 
-              animate={mobileMenuOpen ? { rotate: -45, y: -9, width: '100%', backgroundColor: '#f59e0b' } : { rotate: 0, y: 0, width: '100%', backgroundColor: '#ffffff' }}
-              className="h-px block transition-all duration-500"
-            />
-          </div>
-        </button>
+        <div className="flex items-center gap-3">
+          <a
+            href="#contact"
+            onClick={(e) => handleNavClick(e, '#contact')}
+            className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ink text-canvas text-xs font-semibold hover:bg-amber-deep transition-colors shrink-0"
+          >
+            Connect <ArrowRight size={13} />
+          </a>
+
+          <button
+            type="button"
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            className="lg:hidden w-10 h-10 rounded-full border border-line bg-surface flex items-center justify-center text-ink hover:border-ink/30 transition-colors"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          >
+            {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, x: '100%' }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: '100%' }}
-            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="lg:hidden fixed inset-0 bg-dark z-40 flex flex-col justify-center items-center p-6"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.2 }}
+            className="lg:hidden bg-canvas border-b border-line px-6 py-6 shadow-lg"
           >
-            <div className="absolute inset-0 bg-futuristic-gradient opacity-20 pointer-events-none"></div>
-            
-            <div className="flex flex-col space-y-10 text-center w-full relative z-10">
-              {navLinks.map((link, idx) => (
-                <motion.a
+            <nav className="flex flex-col space-y-4" aria-label="Mobile">
+              {NAV_LINKS.map((link) => (
+                <a
                   key={link.name}
                   href={link.href}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 + idx * 0.05, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="text-4xl font-bold text-white hover:text-gold transition-colors cursor-pointer uppercase tracking-[0.2em]"
+                  className="text-base font-medium text-ink hover:text-amber-deep transition-colors py-1"
                 >
                   {link.name}
-                </motion.a>
+                </a>
               ))}
-              <motion.a
-                 href="#contact"
-                 initial={{ opacity: 0, y: 20 }}
-                 animate={{ opacity: 1, y: 0 }}
-                 transition={{ delay: 0.4, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                 onClick={(e) => handleNavClick(e, '#contact')}
-                 className="mt-12 text-xl font-bold italic text-gold uppercase tracking-widest border-b border-gold/20 pb-2 inline-block mx-auto"
+              <a
+                href="#contact"
+                onClick={(e) => handleNavClick(e, '#contact')}
+                className="inline-flex items-center justify-center gap-2 mt-2 px-5 py-3 rounded-full bg-ink text-canvas text-sm font-semibold hover:bg-amber-deep transition-colors"
               >
-                Get in Touch
-              </motion.a>
-            </div>
+                Connect <ArrowRight size={14} />
+              </a>
+            </nav>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </header>
   );
 };

@@ -2,54 +2,78 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Cormorant Garamond", serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  
-  --color-dark: #0a0a0c;
-  --color-primary: #121214;
-  --color-accent: #a1a1aa;
-  --color-gold: #f59e0b;
-  --color-paper: #0a0a0c;
-  --color-neon-blue: #00d2ff;
-  --color-neon-purple: #9d50bb;
+
+  /* Bright Editorial Daylight Studio Palette */
+  --color-canvas: #faf8f4;
+  --color-surface: #ffffff;
+  --color-stone: #f2efe9;
+  --color-ink: #181715;
+  --color-muted: #5b5852;
+  --color-subtle: #747067;
+  --color-line: #e6e2d9;
+  --color-amber-deep: #b45309;
+  --color-amber-warm: #d97706;
+  --color-amber-soft: #fef3c7;
+  --color-teal-deep: #0f766e;
+  --color-teal-soft: #e6f6f4;
+  --color-cobalt: #1d4ed8;
+  --color-cobalt-soft: #eff6ff;
+
+  /* Safe semantic aliases */
+  --color-paper: #faf8f4;
+  --color-dark: #181715;
+  --color-accent: #5b5852;
+  --color-gold: #b45309;
 }
 
 @layer base {
-  body {
-    @apply bg-dark text-white font-sans antialiased selection:bg-gold/30 selection:text-white overflow-x-hidden;
+  html {
+    background-color: #faf8f4;
+    color: #181715;
   }
-  
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased selection:bg-amber-soft selection:text-ink overflow-x-hidden;
+  }
+
   .serif {
     @apply font-serif;
   }
 }
 
 @layer components {
-  .noise-overlay {
-    @apply fixed inset-0 pointer-events-none opacity-[0.03] z-[9999];
-    background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
-  }
-  
-  .bg-futuristic-gradient {
-    background: radial-gradient(circle at 50% -20%, rgba(245, 158, 11, 0.15), transparent 80%),
-                radial-gradient(circle at 0% 100%, rgba(0, 210, 255, 0.05), transparent 50%),
-                radial-gradient(circle at 100% 100%, rgba(157, 80, 187, 0.05), transparent 50%);
+  .editorial-card {
+    @apply bg-surface border border-line rounded-3xl transition-all duration-300;
+    box-shadow: 0 1px 2px rgba(24, 23, 21, 0.04), 0 8px 24px -12px rgba(24, 23, 21, 0.07);
   }
 
-  .glass-card {
-    @apply bg-white/[0.03] backdrop-blur-xl border border-white/10 shadow-2xl hover:border-white/20 transition-all duration-700;
+  .editorial-card-hover {
+    @apply hover:border-ink/20 hover:-translate-y-0.5;
   }
 
-  .glass-pill {
-    @apply bg-white/[0.05] backdrop-blur-2xl border border-white/10 rounded-full px-6 py-3 shadow-2xl;
+  .editorial-card-hover:hover {
+    box-shadow: 0 2px 6px rgba(24, 23, 21, 0.05), 0 18px 40px -16px rgba(24, 23, 21, 0.12);
   }
 
-  .neon-glow-gold {
-    box-shadow: 0 0 20px rgba(245, 158, 11, 0.2);
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-amber-deep;
   }
 
-  .neon-glow-blue {
-    box-shadow: 0 0 20px rgba(0, 210, 255, 0.2);
+  .eyebrow-teal {
+    @apply inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-teal-deep;
+  }
+
+  .chip-tag {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-stone text-muted border border-line;
+  }
+
+  .soft-daylight-wash {
+    background:
+      radial-gradient(ellipse 70% 50% at 88% 8%, rgba(217, 119, 6, 0.08), transparent 65%),
+      radial-gradient(ellipse 60% 45% at 10% 15%, rgba(15, 118, 110, 0.07), transparent 65%),
+      linear-gradient(180deg, #faf8f4 0%, #f5f2eb 100%);
   }
 }
 
@@ -64,12 +88,4 @@
 
 .text-balance {
   text-wrap: balance;
-}
-
-.glow-text {
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
-}
-
-.glow-text-gold {
-  text-shadow: 0 0 15px rgba(245, 158, 11, 0.5);
 }
