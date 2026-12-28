@@ -10,14 +10,12 @@ interface TiltCard3DProps {
   children: React.ReactNode;
   className?: string;
   intensity?: number;
-  glare?: boolean;
 }
 
 export const TiltCard3D: React.FC<TiltCard3DProps> = ({
   children,
   className = '',
-  intensity = 10,
-  glare = true,
+  intensity = 6,
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(0.5);
@@ -25,19 +23,17 @@ export const TiltCard3D: React.FC<TiltCard3DProps> = ({
 
   const rotateX = useSpring(
     useTransform(mouseY, [0, 1], [intensity, -intensity]),
-    { stiffness: 260, damping: 24, mass: 0.5 }
+    { stiffness: 280, damping: 28, mass: 0.5 }
   );
   const rotateY = useSpring(
     useTransform(mouseX, [0, 1], [-intensity, intensity]),
-    { stiffness: 260, damping: 24, mass: 0.5 }
+    { stiffness: 280, damping: 28, mass: 0.5 }
   );
 
-  const glareX = useTransform(mouseX, [0, 1], ['0%', '100%']);
-  const glareY = useTransform(mouseY, [0, 1], ['0%', '100%']);
   const glareBg = useTransform(
-    [glareX, glareY],
+    [useTransform(mouseX, [0, 1], ['0%', '100%']), useTransform(mouseY, [0, 1], ['0%', '100%'])],
     ([x, y]) =>
-      `radial-gradient(circle at ${x} ${y}, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.0) 62%)`
+      `radial-gradient(circle at ${x} ${y}, rgba(29,78,216,0.06) 0%, rgba(255,255,255,0) 60%)`
   );
 
   const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -53,26 +49,20 @@ export const TiltCard3D: React.FC<TiltCard3DProps> = ({
   };
 
   return (
-    <div style={{ perspective: 1100 }} className="h-full">
+    <div style={{ perspective: 1200 }} className="h-full">
       <motion.div
         ref={ref}
         onPointerMove={handleMove}
         onPointerLeave={handleLeave}
-        style={{
-          rotateX,
-          rotateY,
-          transformStyle: 'preserve-3d',
-        }}
+        style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
         className={`relative will-change-transform ${className}`}
       >
         {children}
-        {glare && (
-          <motion.div
-            aria-hidden="true"
-            style={{ background: glareBg }}
-            className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20"
-          />
-        )}
+        <motion.div
+          aria-hidden="true"
+          style={{ background: glareBg }}
+          className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20"
+        />
       </motion.div>
     </div>
   );

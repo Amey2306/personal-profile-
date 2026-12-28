@@ -9,110 +9,80 @@ export const AIChat: React.FC = () => {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: 'model',
-      text: "Hi! I'm Amey's portfolio assistant. Ask me about his campaigns, Power BI/Tableau dashboards, or Antigravity AI workflows.",
+      text: "Hi! Ask me about Amey's campaigns, Godrej & Mahindra projects, BI dashboards, or Antigravity AI workflows.",
     },
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    endRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isOpen]);
 
   const handleSend = async () => {
     if (!input.trim() || isLoading) return;
-    const userText = input.trim();
+    const text = input.trim();
     setInput('');
-    setMessages((prev) => [...prev, { role: 'user', text: userText }]);
+    setMessages((prev) => [...prev, { role: 'user', text }]);
     setIsLoading(true);
-
     try {
-      const responseText = await chatWithAmeyAI(userText);
-      setMessages((prev) => [...prev, { role: 'model', text: responseText }]);
+      const reply = await chatWithAmeyAI(text);
+      setMessages((prev) => [...prev, { role: 'model', text: reply }]);
     } catch {
       setMessages((prev) => [
         ...prev,
-        {
-          role: 'model',
-          text: 'Connection interrupted. Please try again or email Amey directly.',
-          isError: true,
-        },
+        { role: 'model', text: 'Connection interrupted. Please email Amey directly.', isError: true },
       ]);
     } finally {
       setIsLoading(false);
     }
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      handleSend();
-    }
-  };
-
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end">
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 16 }}
+            initial={{ opacity: 0, scale: 0.95, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 16 }}
-            transition={{ duration: 0.2 }}
-            className="mb-4 w-[90vw] max-w-[360px] h-[500px] bg-surface border border-line rounded-3xl shadow-[0_20px_50px_-12px_rgba(24,23,21,0.18)] flex flex-col overflow-hidden"
+            exit={{ opacity: 0, scale: 0.95, y: 12 }}
+            transition={{ duration: 0.18 }}
+            className="mb-3 w-[90vw] max-w-[340px] h-[440px] bg-white border border-line rounded-2xl shadow-[0_20px_50px_-14px_rgba(15,17,21,0.22)] flex flex-col overflow-hidden"
           >
-            <div className="px-5 py-4 bg-canvas border-b border-line flex justify-between items-center">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-amber-soft text-amber-deep flex items-center justify-center">
-                  <Bot size={18} />
+            <div className="px-4 py-3 bg-canvas border-b border-line flex justify-between items-center">
+              <div className="flex items-center gap-2.5">
+                <div className="w-7 h-7 rounded-lg bg-ink text-white flex items-center justify-center">
+                  <Bot size={14} />
                 </div>
-                <div>
-                  <h3 className="text-xs font-bold text-ink uppercase tracking-[0.14em]">
-                    Portfolio Assistant
-                  </h3>
-                  <p className="text-[11px] text-subtle">
-                    Powered by Gemini when configured
-                  </p>
-                </div>
+                <span className="text-xs font-semibold text-ink">AI Assistant</span>
               </div>
               <button
                 type="button"
-                aria-label="Close assistant"
+                aria-label="Close chat"
                 onClick={() => setIsOpen(false)}
-                className="w-8 h-8 rounded-full hover:bg-stone flex items-center justify-center text-muted hover:text-ink transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-full hover:bg-line/50 flex items-center justify-center text-secondary cursor-pointer"
               >
-                <X size={16} />
+                <X size={14} />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-canvas/40">
-              {messages.map((msg, idx) => (
-                <div
-                  key={idx}
-                  className={`flex ${
-                    msg.role === 'user' ? 'justify-end' : 'justify-start'
-                  }`}
-                >
-                  <div
-                    className={`flex gap-2.5 max-w-[88%] ${
-                      msg.role === 'user' ? 'flex-row-reverse' : 'flex-row'
-                    }`}
-                  >
+            <div className="flex-1 overflow-y-auto p-3.5 space-y-3 bg-white">
+              {messages.map((msg, i) => (
+                <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                  <div className={`flex gap-2 max-w-[88%] ${msg.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
                     <div
-                      className={`w-7 h-7 rounded-lg shrink-0 flex items-center justify-center ${
-                        msg.role === 'user'
-                          ? 'bg-ink text-canvas'
-                          : 'bg-teal-soft text-teal-deep'
+                      className={`w-6 h-6 rounded-md shrink-0 flex items-center justify-center ${
+                        msg.role === 'user' ? 'bg-cobalt text-white' : 'bg-canvas text-ink border border-line'
                       }`}
                     >
-                      {msg.role === 'user' ? <User size={13} /> : <Bot size={13} />}
+                      {msg.role === 'user' ? <User size={11} /> : <Bot size={11} />}
                     </div>
                     <div
-                      className={`px-3.5 py-2.5 text-sm leading-relaxed rounded-2xl ${
+                      className={`px-3 py-2 text-xs leading-relaxed rounded-xl ${
                         msg.role === 'user'
-                          ? 'bg-ink text-canvas rounded-tr-sm'
-                          : 'bg-surface border border-line text-ink rounded-tl-sm'
+                          ? 'bg-ink text-white rounded-tr-sm'
+                          : 'bg-canvas text-ink border border-line rounded-tl-sm'
                       }`}
                     >
                       {msg.text}
@@ -120,45 +90,46 @@ export const AIChat: React.FC = () => {
                   </div>
                 </div>
               ))}
-              {isLoading && (
-                <div className="text-xs text-subtle pl-9">Thinking...</div>
-              )}
-              <div ref={messagesEndRef} />
+              {isLoading && <div className="text-[11px] text-muted pl-8">Thinking...</div>}
+              <div ref={endRef} />
             </div>
 
-            <div className="p-3.5 bg-surface border-t border-line flex items-center gap-2">
+            <div className="p-3 bg-canvas border-t border-line flex items-center gap-2">
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                onKeyDown={handleKeyDown}
-                placeholder="Ask about skills, dashboards, AI..."
-                className="flex-1 rounded-full bg-canvas border border-line px-4 py-2.5 text-sm text-ink placeholder:text-subtle/70 focus:outline-none focus:border-amber-deep"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    handleSend();
+                  }
+                }}
+                placeholder="Ask a question..."
+                className="flex-1 rounded-full bg-white border border-line px-3.5 py-2 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-cobalt"
               />
               <button
                 type="button"
-                aria-label="Send message"
+                aria-label="Send"
                 onClick={handleSend}
                 disabled={isLoading || !input.trim()}
-                className="w-10 h-10 rounded-full bg-ink text-canvas flex items-center justify-center disabled:opacity-35 hover:bg-amber-deep transition-colors cursor-pointer shrink-0"
+                className="w-8 h-8 rounded-full bg-ink text-white flex items-center justify-center disabled:opacity-35 hover:bg-cobalt transition-colors cursor-pointer shrink-0"
               >
-                <Send size={15} />
+                <Send size={13} />
               </button>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      <motion.button
+      <button
         type="button"
-        aria-label={isOpen ? 'Close chat assistant' : 'Open chat assistant'}
-        whileHover={{ scale: 1.04 }}
-        whileTap={{ scale: 0.96 }}
+        aria-label={isOpen ? 'Close assistant' : 'Open assistant'}
         onClick={() => setIsOpen(!isOpen)}
-        className="w-14 h-14 rounded-full bg-ink text-canvas shadow-[0_10px_30px_-8px_rgba(24,23,21,0.35)] flex items-center justify-center hover:bg-amber-deep transition-colors cursor-pointer"
+        className="w-12 h-12 rounded-full bg-ink text-white shadow-[0_12px_28px_-8px_rgba(15,17,21,0.4)] flex items-center justify-center hover:bg-cobalt transition-colors cursor-pointer"
       >
-        {isOpen ? <X size={22} /> : <MessageSquare size={22} />}
-      </motion.button>
+        {isOpen ? <X size={18} /> : <MessageSquare size={18} />}
+      </button>
     </div>
   );
 };

@@ -25,209 +25,173 @@ export const HeroScene3D: React.FC<HeroScene3DProps> = ({ className = '' }) => {
       return;
     }
 
-    const width = container.clientWidth || 600;
-    const height = container.clientHeight || 520;
+    const width = container.clientWidth || 560;
+    const height = container.clientHeight || 500;
 
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.18;
+    renderer.toneMappingExposure = 1.1;
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
+    camera.position.set(0, 0.25, 8.2);
 
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-    camera.position.set(0, 0.4, 8.2);
+    // Gallery Studio Lighting: Pure white key + crisp cobalt rim + subtle silver bounce
+    scene.add(new THREE.AmbientLight(0xffffff, 0.85));
 
-    // Bright Daylight Studio Lighting
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.95);
-    scene.add(ambientLight);
-
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
-    keyLight.position.set(6, 8, 7);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
+    keyLight.position.set(5, 7, 8);
     scene.add(keyLight);
 
-    const cobaltLight = new THREE.PointLight(0x2563eb, 18, 22);
-    cobaltLight.position.set(-5, 3, 4);
-    scene.add(cobaltLight);
+    const rimLight = new THREE.PointLight(0x1d4ed8, 22, 24);
+    rimLight.position.set(-5.5, 2.5, 3.5);
+    scene.add(rimLight);
 
-    const emeraldLight = new THREE.PointLight(0x059669, 16, 22);
-    emeraldLight.position.set(5, -3, 3);
-    scene.add(emeraldLight);
+    const fillLight = new THREE.DirectionalLight(0xdbeafe, 1.3);
+    fillLight.position.set(5, -4, -3);
+    scene.add(fillLight);
 
-    const amberLight = new THREE.PointLight(0xf59e0b, 14, 18);
-    amberLight.position.set(0, 5, -3);
-    scene.add(amberLight);
-
-    // Master kinetic group
     const rootGroup = new THREE.Group();
     scene.add(rootGroup);
 
-    // 1. Central Iridescent Glass/Chrome Torus Knot
-    const knotGeo = new THREE.TorusKnotGeometry(1.18, 0.34, 140, 24, 2, 3);
+    // 1. Sleek Brushed Architectural Glass/Chrome Ribbon Sculpture (Monochrome + Cobalt edge reflection)
+    const knotGeo = new THREE.TorusKnotGeometry(1.38, 0.3, 180, 32, 2, 3);
     const knotMat = new THREE.MeshPhysicalMaterial({
-      color: 0xffffff,
-      metalness: 0.28,
-      roughness: 0.08,
+      color: 0xeff2f7,
+      metalness: 0.72,
+      roughness: 0.16,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.06,
-      iridescence: 1.0,
-      iridescenceIOR: 1.45,
-      iridescenceThicknessRange: [180, 620],
-      reflectivity: 0.95,
+      clearcoatRoughness: 0.08,
+      reflectivity: 1.0,
     });
     const knotMesh = new THREE.Mesh(knotGeo, knotMat);
     rootGroup.add(knotMesh);
 
-    // 2. Inner Crystal Core + Wireframe Cage
-    const coreGeo = new THREE.IcosahedronGeometry(0.62, 0);
+    // 2. Crisp Cobalt Precision Inner Core
+    const coreGeo = new THREE.OctahedronGeometry(0.58, 0);
     const coreMat = new THREE.MeshPhysicalMaterial({
-      color: 0x059669,
-      metalness: 0.65,
-      roughness: 0.14,
-      clearcoat: 1,
+      color: 0x1d4ed8,
+      metalness: 0.55,
+      roughness: 0.18,
+      clearcoat: 1.0,
     });
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
     rootGroup.add(coreMesh);
 
-    const wireGeo = new THREE.IcosahedronGeometry(1.88, 1);
-    const wireMat = new THREE.MeshBasicMaterial({
-      color: 0x1d4ed8,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.12,
+    // 3. Single Razor-Thin Obsidian Orbit Ring with One Cobalt Node
+    const ringGroup = new THREE.Group();
+    const ringGeo = new THREE.TorusGeometry(2.55, 0.016, 16, 160);
+    const ringMat = new THREE.MeshStandardMaterial({
+      color: 0x0f1115,
+      metalness: 0.9,
+      roughness: 0.25,
     });
-    const wireMesh = new THREE.Mesh(wireGeo, wireMat);
-    rootGroup.add(wireMesh);
+    const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+    ringGroup.add(ringMesh);
 
-    // 3. Three Precision Orbital Rings
-    const ringConfigs = [
-      { radius: 2.35, tube: 0.028, color: 0x1d4ed8, rx: 1.15, ry: 0.35, speed: 0.45 },
-      { radius: 2.72, tube: 0.024, color: 0x059669, rx: -0.75, ry: 0.85, speed: -0.32 },
-      { radius: 3.12, tube: 0.018, color: 0xd97706, rx: 0.45, ry: -0.9, speed: 0.25 },
-    ];
+    const nodeGeo = new THREE.SphereGeometry(0.11, 24, 24);
+    const nodeMat = new THREE.MeshPhysicalMaterial({
+      color: 0x1d4ed8,
+      metalness: 0.35,
+      roughness: 0.12,
+      clearcoat: 1.0,
+    });
+    const nodeMesh = new THREE.Mesh(nodeGeo, nodeMat);
+    nodeMesh.position.set(2.55, 0, 0);
+    ringGroup.add(nodeMesh);
 
-    const ringGroups: { group: THREE.Group; speed: number }[] = [];
-    const disposables: { dispose: () => void }[] = [
+    ringGroup.rotation.x = 1.18;
+    ringGroup.rotation.y = 0.28;
+    rootGroup.add(ringGroup);
+
+    // 4. Second Subtle Silver Ring (perpendicular depth)
+    const ring2Group = new THREE.Group();
+    const ring2Geo = new THREE.TorusGeometry(2.92, 0.009, 12, 160);
+    const ring2Mat = new THREE.MeshStandardMaterial({
+      color: 0x94a3b8,
+      metalness: 0.8,
+      roughness: 0.3,
+      transparent: true,
+      opacity: 0.55,
+    });
+    const ring2Mesh = new THREE.Mesh(ring2Geo, ring2Mat);
+    ring2Group.add(ring2Mesh);
+    ring2Group.rotation.x = -0.68;
+    ring2Group.rotation.y = 0.92;
+    rootGroup.add(ring2Group);
+
+    // 5. Minimal Architectural Floating Monoliths (pure obsidian/cobalt/frost harmony)
+    const pillGeo = new THREE.BoxGeometry(0.24, 0.24, 0.24);
+    const frostMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      metalness: 0.35,
+      roughness: 0.2,
+      clearcoat: 1,
+    });
+    const obsMat = new THREE.MeshStandardMaterial({
+      color: 0x0f1115,
+      metalness: 0.75,
+      roughness: 0.28,
+    });
+    const sats: { mesh: THREE.Mesh; baseAngle: number; dist: number; yOff: number; speed: number }[] = [];
+    for (let i = 0; i < 6; i++) {
+      const mesh = new THREE.Mesh(pillGeo, i % 2 === 0 ? frostMat : obsMat);
+      const scale = i % 3 === 0 ? 1.1 : 0.72;
+      mesh.scale.set(scale, scale * 1.4, scale);
+      const dist = 2.75 + (i % 2) * 0.45;
+      const baseAngle = (i / 6) * Math.PI * 2;
+      const yOff = Math.sin(i * 1.8) * 1.2;
+      mesh.position.set(Math.cos(baseAngle) * dist, yOff, Math.sin(baseAngle) * dist * 0.7);
+      rootGroup.add(mesh);
+      sats.push({ mesh, baseAngle, dist, yOff, speed: 0.22 + (i % 3) * 0.06 });
+    }
+
+    // 6. Subtle Monochrome Fine Dust Field
+    const pCount = 140;
+    const positions = new Float32Array(pCount * 3);
+    for (let i = 0; i < pCount; i++) {
+      const r = 3.2 + Math.random() * 3.8;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.7;
+      positions[i * 3 + 2] = r * Math.cos(phi);
+    }
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    const pMat = new THREE.PointsMaterial({
+      color: 0x64748b,
+      size: 0.042,
+      transparent: true,
+      opacity: 0.42,
+    });
+    const particles = new THREE.Points(pGeo, pMat);
+    scene.add(particles);
+
+    const disposables = [
       knotGeo,
       knotMat,
       coreGeo,
       coreMat,
-      wireGeo,
-      wireMat,
+      ringGeo,
+      ringMat,
+      nodeGeo,
+      nodeMat,
+      ring2Geo,
+      ring2Mat,
+      pillGeo,
+      frostMat,
+      obsMat,
+      pGeo,
+      pMat,
     ];
 
-    ringConfigs.forEach((cfg, idx) => {
-      const rg = new THREE.Group();
-      const rGeo = new THREE.TorusGeometry(cfg.radius, cfg.tube, 16, 128);
-      const rMat = new THREE.MeshStandardMaterial({
-        color: cfg.color,
-        metalness: 0.82,
-        roughness: 0.18,
-      });
-      const ring = new THREE.Mesh(rGeo, rMat);
-      rg.add(ring);
-
-      // Orbital glowing satellite node on each ring
-      const satGeo = new THREE.SphereGeometry(idx === 0 ? 0.13 : 0.1, 20, 20);
-      const satMat = new THREE.MeshPhysicalMaterial({
-        color: cfg.color,
-        metalness: 0.4,
-        roughness: 0.1,
-        clearcoat: 1,
-        emissive: cfg.color,
-        emissiveIntensity: 0.35,
-      });
-      const sat = new THREE.Mesh(satGeo, satMat);
-      sat.position.set(cfg.radius, 0, 0);
-      rg.add(sat);
-
-      rg.rotation.x = cfg.rx;
-      rg.rotation.y = cfg.ry;
-      rootGroup.add(rg);
-      ringGroups.push({ group: rg, speed: cfg.speed });
-      disposables.push(rGeo, rMat, satGeo, satMat);
-    });
-
-    // 4. Floating Architectural 3D Data Bars (towers & revenue growth spiral)
-    const barGroup = new THREE.Group();
-    const barColors = [0x1d4ed8, 0x059669, 0xd97706, 0x0f172a];
-    const barMeshes: { mesh: THREE.Mesh; baseY: number; phase: number }[] = [];
-    const barGeoUnit = new THREE.BoxGeometry(0.18, 1, 0.18);
-    disposables.push(barGeoUnit);
-
-    const barMaterials = barColors.map((c) => {
-      const mat = new THREE.MeshPhysicalMaterial({
-        color: c,
-        metalness: 0.52,
-        roughness: 0.2,
-        clearcoat: 0.9,
-        transparent: true,
-        opacity: 0.82,
-      });
-      disposables.push(mat);
-      return mat;
-    });
-
-    const totalBars = 14;
-    for (let i = 0; i < totalBars; i++) {
-      const angle = (i / totalBars) * Math.PI * 2;
-      const dist = 2.85 + (i % 3) * 0.32;
-      const h = 0.45 + (i / totalBars) * 1.15;
-      const mesh = new THREE.Mesh(barGeoUnit, barMaterials[i % barMaterials.length]);
-      mesh.scale.set(1, h, 1);
-      const baseY = -1.75 + Math.sin(angle * 2) * 0.35;
-      mesh.position.set(Math.cos(angle) * dist, baseY, Math.sin(angle) * dist * 0.72);
-      barGroup.add(mesh);
-      barMeshes.push({ mesh, baseY, phase: i * 0.55 });
-    }
-    rootGroup.add(barGroup);
-
-    // 5. Floating Particle Constellation Field
-    const particleCount = 240;
-    const positions = new Float32Array(particleCount * 3);
-    const colors = new Float32Array(particleCount * 3);
-    const palette = [
-      new THREE.Color(0x1d4ed8),
-      new THREE.Color(0x059669),
-      new THREE.Color(0xd97706),
-      new THREE.Color(0x334155),
-    ];
-
-    for (let i = 0; i < particleCount; i++) {
-      const r = 3.2 + Math.random() * 4.2;
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.75;
-      positions[i * 3 + 2] = r * Math.cos(phi);
-
-      const c = palette[i % palette.length];
-      colors[i * 3] = c.r;
-      colors[i * 3 + 1] = c.g;
-      colors[i * 3 + 2] = c.b;
-    }
-
-    const particleGeo = new THREE.BufferGeometry();
-    particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    particleGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-    const particleMat = new THREE.PointsMaterial({
-      size: 0.085,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.65,
-    });
-    const particles = new THREE.Points(particleGeo, particleMat);
-    scene.add(particles);
-    disposables.push(particleGeo, particleMat);
-
-    // Pointer & Scroll tracking for tactile 3D response
     const target = { x: 0, y: 0, scrollY: 0 };
     const handlePointerMove = (e: PointerEvent) => {
-      const nx = (e.clientX / window.innerWidth) * 2 - 1;
-      const ny = -(e.clientY / window.innerHeight) * 2 + 1;
-      target.x = nx;
-      target.y = ny;
+      target.x = (e.clientX / window.innerWidth) * 2 - 1;
+      target.y = -(e.clientY / window.innerHeight) * 2 + 1;
     };
     const handleScroll = () => {
       target.scrollY = window.scrollY;
@@ -237,15 +201,14 @@ export const HeroScene3D: React.FC<HeroScene3DProps> = ({ className = '' }) => {
 
     const handleResize = () => {
       if (!container) return;
-      const w = container.clientWidth || 600;
-      const h = container.clientHeight || 520;
+      const w = container.clientWidth || 560;
+      const h = container.clientHeight || 500;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
     window.addEventListener('resize', handleResize);
 
-    // Animation loop
     let animId = 0;
     const clock = new THREE.Clock();
 
@@ -253,37 +216,28 @@ export const HeroScene3D: React.FC<HeroScene3DProps> = ({ className = '' }) => {
       animId = requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
 
-      // Smooth knot & core rotation
-      knotMesh.rotation.x = t * 0.24;
-      knotMesh.rotation.y = t * 0.34;
-      coreMesh.rotation.x = -t * 0.48;
-      coreMesh.rotation.y = -t * 0.62;
-      wireMesh.rotation.y = t * 0.14;
-      wireMesh.rotation.z = t * 0.08;
+      knotMesh.rotation.x = t * 0.16;
+      knotMesh.rotation.y = t * 0.24;
+      coreMesh.rotation.x = -t * 0.38;
+      coreMesh.rotation.y = -t * 0.44;
+      ringGroup.rotation.z = t * 0.32;
+      ring2Group.rotation.z = -t * 0.18;
 
-      // Orbital rings spin
-      ringGroups.forEach(({ group, speed }) => {
-        group.rotation.z += speed * 0.014;
-        group.rotation.y += speed * 0.005;
+      sats.forEach((s) => {
+        const a = s.baseAngle + t * s.speed;
+        s.mesh.position.x = Math.cos(a) * s.dist;
+        s.mesh.position.z = Math.sin(a) * s.dist * 0.7;
+        s.mesh.position.y = s.yOff + Math.sin(t * 1.1 + s.baseAngle) * 0.18;
+        s.mesh.rotation.x = t * 0.4;
+        s.mesh.rotation.y = t * 0.3;
       });
 
-      // Rising growth bars gently breathe
-      barGroup.rotation.y = t * 0.12;
-      barMeshes.forEach((b) => {
-        b.mesh.position.y = b.baseY + Math.sin(t * 1.4 + b.phase) * 0.14;
-      });
+      particles.rotation.y = t * 0.03;
 
-      // Particles softly swirl
-      particles.rotation.y = t * 0.04;
-      particles.rotation.x = Math.sin(t * 0.08) * 0.08;
-
-      // Smooth pointer + scroll spring easing
-      const scrollBoost = Math.min(target.scrollY / 900, 1.2);
-      rootGroup.rotation.y +=
-        (target.x * 0.42 + scrollBoost * 0.85 - rootGroup.rotation.y) * 0.05;
-      rootGroup.rotation.x +=
-        (-target.y * 0.28 + scrollBoost * 0.22 - rootGroup.rotation.x) * 0.05;
-      rootGroup.position.y = Math.sin(t * 0.9) * 0.12;
+      const scrollTilt = Math.min(target.scrollY / 900, 1.0);
+      rootGroup.rotation.y += (target.x * 0.38 + scrollTilt * 0.75 - rootGroup.rotation.y) * 0.05;
+      rootGroup.rotation.x += (-target.y * 0.22 + scrollTilt * 0.18 - rootGroup.rotation.x) * 0.05;
+      rootGroup.position.y = Math.sin(t * 0.75) * 0.09;
 
       renderer.render(scene, camera);
     };
@@ -304,8 +258,8 @@ export const HeroScene3D: React.FC<HeroScene3DProps> = ({ className = '' }) => {
 
   if (webglFailed) {
     return (
-      <div className={`relative flex items-center justify-center ${className}`}>
-        <div className="w-64 h-64 rounded-full bg-gradient-to-br from-blue-500/20 via-emerald-400/20 to-amber-400/20 blur-xl animate-pulse" />
+      <div className={`flex items-center justify-center ${className}`}>
+        <div className="w-56 h-56 rounded-full border border-ink/15 bg-gradient-to-br from-slate-200/50 via-white to-blue-100/60 shadow-inner" />
       </div>
     );
   }

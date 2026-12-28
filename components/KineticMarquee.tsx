@@ -1,5 +1,4 @@
 import React from 'react';
-import { Sparkles } from 'lucide-react';
 
 const ITEMS = [
   'Godrej Reserve',
@@ -10,7 +9,7 @@ const ITEMS = [
   'Mahindra Alcove',
   'Google Antigravity',
   'Power BI & Tableau',
-  'N8N & Make.com',
+  'N8N Automation',
   'Gemini AI Studio',
 ];
 
@@ -19,20 +18,20 @@ export const KineticMarquee: React.FC = () => {
 
   return (
     <div
-      className="relative w-full overflow-hidden bg-[#0B1220] text-white py-4 border-y border-white/10 select-none"
-      aria-label="Key projects and technologies"
+      className="relative w-full overflow-hidden bg-white border-y border-line py-3.5 select-none"
+      aria-label="Key projects and capabilities"
     >
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-[#0B1220] to-transparent z-10" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[#0B1220] to-transparent z-10" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-white to-transparent z-10" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-white to-transparent z-10" />
 
       <div className="marquee-track flex items-center gap-10 whitespace-nowrap">
         {repeated.map((label, idx) => (
           <div
             key={`${label}-${idx}`}
-            className="inline-flex items-center gap-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-slate-200/90 hover:text-emerald-300 transition-colors"
+            className="inline-flex items-center gap-10 text-[11px] font-mono font-medium uppercase tracking-[0.2em] text-secondary"
           >
-            <Sparkles size={13} className="text-amber-400 shrink-0" />
             <span>{label}</span>
+            <span className="w-1 h-1 rounded-full bg-cobalt/50" />
           </div>
         ))}
       </div>
