@@ -353,7 +353,8 @@ export const PROJECTS: Project[] = [
     impact: 'Agent Workflows · BI',
     tags: ['Antigravity', 'Power BI', 'N8N'],
     link: '#ailab',
-    image: '/images/ai-studio.jpg',
+    image:
+      'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80',
     fallbackImage: '/images/ai-studio.jpg',
   },
   {
