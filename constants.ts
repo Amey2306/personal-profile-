@@ -366,7 +366,8 @@ export const PROJECTS: Project[] = [
     impact: 'B2B Revenue · GTM',
     tags: ['SaaS', 'B2B Sales', 'Strategy'],
     link: '#experience',
-    image: '/images/saas-strategy.jpg',
+    image:
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
     fallbackImage: '/images/saas-strategy.jpg',
   },
 ];

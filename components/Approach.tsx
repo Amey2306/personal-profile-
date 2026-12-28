@@ -10,6 +10,7 @@ import {
   BarChart3,
   Rocket,
 } from 'lucide-react';
+import { TiltCard3D } from './TiltCard3D';
 
 const PILLARS = [
   {
@@ -19,7 +20,7 @@ const PILLARS = [
     unit: 'Active Projects',
     desc: 'Running simultaneous launches and sustenance cycles without losing precision—built around repeatable checklists and clean ownership.',
     tags: ['Concurrent Ops', 'Launch Readiness'],
-    accent: 'amber' as const,
+    accent: 'blue' as const,
   },
   {
     icon: Activity,
@@ -28,7 +29,7 @@ const PILLARS = [
     unit: 'Target Focus',
     desc: 'A pragmatic, never-give-up mindset. When conventional channels plateau, I test creative, funnel, and automation workarounds backed by data.',
     tags: ['Rapid Iteration', 'Problem Solving'],
-    accent: 'teal' as const,
+    accent: 'emerald' as const,
   },
   {
     icon: Zap,
@@ -46,7 +47,7 @@ const PILLARS = [
     unit: 'Reporting',
     desc: 'Turning raw ad and CRM exports into clear Power BI, Tableau, and Looker Studio dashboards so budget shifts happen fast and confidently.',
     tags: ['Power BI', 'Tableau', 'GA4', 'Excel Macros'],
-    accent: 'teal' as const,
+    accent: 'emerald' as const,
   },
 ];
 
@@ -81,7 +82,7 @@ export const Approach: React.FC = () => {
   return (
     <section
       id="approach"
-      className="py-24 bg-canvas border-b border-line relative"
+      className="py-24 bg-canvas border-b border-line relative overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto px-6">
         <div className="max-w-2xl mb-16">
@@ -90,7 +91,7 @@ export const Approach: React.FC = () => {
             <span>Methodology</span>
           </div>
           <h2 className="text-4xl sm:text-5xl font-bold text-ink tracking-tight leading-[1.08] mb-5">
-            Strategic <span className="serif italic font-medium text-amber-deep">Philosophy</span>{' '}
+            Strategic <span className="serif italic font-medium text-blue-700">Philosophy</span>{' '}
             &amp; Marketing Engineering
           </h2>
           <p className="text-base sm:text-lg text-muted leading-relaxed text-balance">
@@ -99,63 +100,75 @@ export const Approach: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6 mb-16">
+        <div className="grid md:grid-cols-2 gap-6 mb-14">
           {PILLARS.map((item, idx) => (
             <motion.div
               key={item.eyebrow}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: idx * 0.06 }}
-              className="editorial-card editorial-card-hover p-8 flex flex-col justify-between"
+              transition={{ duration: 0.5, delay: idx * 0.06 }}
+              className="group"
             >
-              <div>
-                <div className="flex items-start justify-between gap-4 mb-6">
-                  <div
-                    className={`w-12 h-12 rounded-2xl flex items-center justify-center ${
-                      item.accent === 'teal'
-                        ? 'bg-teal-soft text-teal-deep'
-                        : 'bg-amber-soft text-amber-deep'
-                    }`}
-                  >
-                    <item.icon size={22} strokeWidth={1.75} />
+              <TiltCard3D
+                intensity={7}
+                className="editorial-card editorial-card-hover p-8 h-full flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-4 mb-6">
+                    <div
+                      style={{ transform: 'translateZ(20px)' }}
+                      className={`w-12 h-12 rounded-2xl flex items-center justify-center shadow-sm ${
+                        item.accent === 'emerald'
+                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70'
+                          : item.accent === 'blue'
+                          ? 'bg-blue-50 text-blue-700 border border-blue-200/70'
+                          : 'bg-amber-soft text-amber-deep border border-amber-200/70'
+                      }`}
+                    >
+                      <item.icon size={22} strokeWidth={1.75} />
+                    </div>
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-subtle">
+                      {item.eyebrow}
+                    </span>
                   </div>
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-subtle">
-                    {item.eyebrow}
-                  </span>
+
+                  <div className="flex items-baseline gap-2.5 mb-3">
+                    <span className="text-3xl sm:text-4xl font-bold tracking-tight text-ink">
+                      {item.stat}
+                    </span>
+                    <span
+                      className={`serif italic text-lg ${
+                        item.accent === 'emerald'
+                          ? 'text-emerald-700'
+                          : item.accent === 'blue'
+                          ? 'text-blue-700'
+                          : 'text-amber-deep'
+                      }`}
+                    >
+                      {item.unit}
+                    </span>
+                  </div>
+
+                  <p className="text-sm text-muted leading-relaxed mb-6">
+                    {item.desc}
+                  </p>
                 </div>
 
-                <div className="flex items-baseline gap-2.5 mb-3">
-                  <span className="text-3xl sm:text-4xl font-bold tracking-tight text-ink">
-                    {item.stat}
-                  </span>
-                  <span
-                    className={`serif italic text-lg ${
-                      item.accent === 'teal' ? 'text-teal-deep' : 'text-amber-deep'
-                    }`}
-                  >
-                    {item.unit}
-                  </span>
+                <div className="flex flex-wrap gap-2">
+                  {item.tags.map((tag) => (
+                    <span key={tag} className="chip-tag">
+                      {tag}
+                    </span>
+                  ))}
                 </div>
-
-                <p className="text-sm text-muted leading-relaxed mb-6">
-                  {item.desc}
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                {item.tags.map((tag) => (
-                  <span key={tag} className="chip-tag">
-                    {tag}
-                  </span>
-                ))}
-              </div>
+              </TiltCard3D>
             </motion.div>
           ))}
         </div>
 
         {/* 4-Step Process Bar */}
-        <div className="editorial-card p-8 sm:p-10 bg-stone/60">
+        <div className="editorial-card p-8 sm:p-10 bg-white">
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {PROCESS_STEPS.map((step, idx) => (
               <motion.div
@@ -167,10 +180,10 @@ export const Approach: React.FC = () => {
                 className="relative"
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="font-mono text-xs font-semibold text-amber-deep bg-amber-soft px-2.5 py-1 rounded-md">
+                  <span className="font-mono text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200/70 px-2.5 py-1 rounded-md">
                     {step.num}
                   </span>
-                  <step.icon size={16} className="text-teal-deep" />
+                  <step.icon size={16} className="text-emerald-600" />
                 </div>
                 <h3 className="text-base font-bold text-ink mb-2">
                   {step.title}
