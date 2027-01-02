@@ -1,82 +1,501 @@
 import {
   ProfileInfo,
+  HeroHighlight,
+  OrbitSkill,
   Project,
   Experience,
-  SkillCategory,
+  EducationItem,
+  SkillPillar,
+  ProficiencyMetric,
   AIWorkflowModule,
+  DashboardKpi,
+  TrendPoint,
+  ChannelMixItem,
+  FunnelStage,
+  FaqItem,
 } from './types';
 
 export const PROFILE: ProfileInfo = {
   name: 'Amey Shinde',
   firstName: 'Amey',
   lastName: 'Shinde',
+  initials: 'AS',
   role: 'Digital Marketing Manager & MarTech Strategist',
-  headlineTagline: 'Performance Marketing · AI Workflows · Data Analytics',
+  headlineTagline: 'Performance Marketing · Data Analytics · AI Workflows',
   summary:
-    'I bridge performance marketing, AI automation, and executive analytics to scale revenue across 10+ concurrent campaigns—combining paid media precision with Antigravity agent workflows, CRM integrations, and decision-ready BI dashboards.',
+    'I scale real-estate revenue across 10+ concurrent launches by pairing full-funnel performance marketing with executive BI dashboards, CRM automation, and Google Antigravity workflows.',
   email: 'ameyshinde2391@gmail.com',
   phone: '+91 90041 43320',
   phoneHref: '+919004143320',
+  whatsappHref:
+    'https://wa.me/919004143320?text=Hi%20Amey%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect.',
   linkedin: 'https://www.linkedin.com/in/ameyshinde23/',
   linkedinLabel: 'linkedin.com/in/ameyshinde23',
   location: 'Mumbai, India',
-  availability: 'Available for Strategy, MarTech & AI Consulting',
-  photoUrl: undefined,
+  availability: 'Open to strategy, MarTech & AI workflow consulting',
+  // Real cropped editorial headshot in public/images/amey-shinde.jpg
+  photoUrl: '/images/amey-shinde.jpg',
   resumeUrl: undefined,
 };
 
-export const RESUME_CONTEXT = `
-Name: Amey Shinde
-Role: Digital Marketing Manager & MarTech Strategist
-Email: ameyshinde2391@gmail.com
-Phone: +91 90041 43320
-LinkedIn: https://www.linkedin.com/in/ameyshinde23/
-Location: Mumbai, India
-
-Summary:
-I am a high-performance Digital Marketing Manager known for a "Never Give Up" attitude. I specialize in MarTech, CRM integrations, AI workflows (Google Antigravity, Google AI Studio, Gemini), and end-to-end performance marketing across Google, Meta, LinkedIn, and Pinterest. I manage 10+ complex projects simultaneously, delivering creative strategy, automation (N8N, Make.com, Power Apps), and advanced analytics dashboards (Power BI, Tableau, GA4, Excel, SQL).
-
-Key Real Estate Projects:
-- Godrej Reserve (Kandivali East, Mumbai)
-- Godrej Horizon (Dadar-Wadala, Mumbai)
-- Godrej City (Panvel, Navi Mumbai)
-- Godrej Woodside Estate & all Godrej MMR Region Plotted Projects
-- Mahindra Citadel (Pimpri, Pune)
-- Mahindra Alcove (Chandivali, Mumbai)
-
-Skills:
-- Performance Marketing: Google Ads, Meta Ads (Facebook/Instagram), LinkedIn Ads, Pinterest Ads, Twitter Ads, WhatsApp Marketing, YouTube Ads, Native Ads.
-- AI & Antigravity Workflows: Google Antigravity, Agentic Prototyping, Google AI Studio, Gemini API, N8N, Make.com, Power Apps, Prompt Engineering.
-- Data Analytics & Dashboards: Power BI, Tableau, Google Analytics 4, Microsoft Clarity, Looker Studio, Advanced Excel (Pivots, Macros), SQL Basics.
-- Strategy & CRM: Media Planning, Campaign Execution, Creative Strategy, Budget Optimization, Salesforce, LeadSquared, HubSpot.
-
-Experience:
-1. Madison India / Account Manager (Secondment at Godrej Properties) — Sept 2023 - PRESENT, Mumbai
-   - Acting as spokesperson at Godrej Properties.
-   - Managing MMR region (4 Launches, 6 Sustenance Projects) including Godrej Reserve, Godrej Horizon, Godrej City, and plotted projects across MMR.
-   - Managed 6Cr Budget in a Quarter, increasing revenue by 10%.
-   - Minimized Go-live Date by 20%, kept Cost of Marketing < 2%.
-
-2. Mahindra Lifespaces / Asst Marketing Manager - Digital — Sept 2022 - Aug 2023, Mumbai (Worli)
-   - Key projects include Mahindra Citadel (Pune) and Mahindra Alcove (Mumbai).
-   - Achieved 60% Revenue increment through Digital in Chennai and 40% in Pune.
-   - Significant jump in L2W ratio (18-20%), 35% Qualified leads.
-   - Budget optimisation by 15%.
-
-3. Xanadu Realty / Digital Marketing Manager — Sept 2022 - Aug 2023, Mumbai
-4. Proptech Solutions / Digital Marketing — March 2022 - Sept 2022, Mumbai
-5. Forbinary Technologies / Sales Executive — May 2019 - Aug 2021, Mumbai
-6. KHS Innovation and Engineering — Aug 2017 - Sept 2019
-7. AGS Technologies / Jr. Engineer — July 2016 - July 2017
-`;
-
-export const HERO_HIGHLIGHTS = [
-  { value: '₹6 Cr', label: 'Quarterly Budget Managed', accent: 'amber' as const },
-  { value: '10+', label: 'Concurrent Projects', accent: 'teal' as const },
-  { value: '<2%', label: 'Cost of Marketing', accent: 'amber' as const },
-  { value: '60%', label: 'Chennai Revenue Lift', accent: 'teal' as const },
+export const HERO_HIGHLIGHTS: HeroHighlight[] = [
+  { value: '₹6 Cr', label: 'Quarterly Budget', sublabel: 'Godrej MMR portfolio' },
+  { value: '10+', label: 'Active Projects', sublabel: '4 launches · 6 sustenance' },
+  { value: '<2%', label: 'Cost of Marketing', sublabel: 'Strict revenue efficiency' },
+  { value: '60%', label: 'Revenue Lift', sublabel: 'Chennai digital growth' },
 ];
 
+// 8 crisp headline pills arranged evenly (offset by 22.5°) on a true circular orbit
+export const ORBIT_SKILLS: OrbitSkill[] = [
+  { id: 'google-ads', label: 'Google Ads', pillar: 'performance', pillarLabel: 'Performance', angle: 22.5 },
+  { id: 'power-bi', label: 'Power BI', pillar: 'analytics', pillarLabel: 'Analytics', angle: 67.5 },
+  { id: 'antigravity', label: 'Antigravity', pillar: 'ai', pillarLabel: 'AI', angle: 112.5 },
+  { id: 'salesforce', label: 'Salesforce CRM', pillar: 'martech', pillarLabel: 'MarTech', angle: 157.5 },
+  { id: 'meta-ads', label: 'Meta Ads', pillar: 'performance', pillarLabel: 'Performance', angle: 202.5 },
+  { id: 'ga4-sql', label: 'GA4 & SQL', pillar: 'analytics', pillarLabel: 'Analytics', angle: 247.5 },
+  { id: 'ai-studio', label: 'AI Studio', pillar: 'ai', pillarLabel: 'AI', angle: 292.5 },
+  { id: 'n8n-make', label: 'N8N & Make', pillar: 'martech', pillarLabel: 'MarTech', angle: 337.5 },
+];
+
+// Strictly the 6 named real-estate projects (A5)
+export const PROJECTS: Project[] = [
+  {
+    id: 'godrej-reserve',
+    indexLabel: '01',
+    title: 'Godrej Reserve',
+    developer: 'Godrej Properties',
+    location: 'Kandivali East, Mumbai',
+    category: 'Godrej Properties',
+    role: 'Account Manager (Secondment · Madison India)',
+    timeline: 'Sept 2023 – Present',
+    summary:
+      'High-intent digital launch and sustained luxury demand generation across Google Search, Meta, and property portals—governed by full-funnel Cost Per Lead, site walk-in, and booking KPIs.',
+    primaryMetric: '2,778',
+    primaryMetricLabel: 'Sample leads',
+    isSample: true,
+    sampleNote: 'Sample project figures shown for portfolio dashboard illustration; career-wide MMR KPIs reflect verified role scope.',
+    metrics: [
+      { label: 'Leads (Sample)', value: '2,778', note: 'Illustrative export' },
+      { label: 'CPL (Sample)', value: '₹5,686', note: 'Cost Per Lead' },
+      { label: 'MMR Scope', value: '₹6 Cr/qtr', note: 'Portfolio budget' },
+      { label: 'Cost Ratio', value: '<2%', note: 'Cost of marketing' },
+    ],
+    goals: [
+      'Capture qualified luxury-segment buyers across Western Mumbai suburbs',
+      'Maintain strict Cost of Marketing discipline under 2% of revenue',
+      'Accelerate campaign go-live readiness across creative, tracking, and CRM',
+    ],
+    achievements: [
+      'Led full-funnel acquisition across Google, Meta, and leading real-estate portals',
+      'Connected paid media exports to Power BI scorecards for weekly launch pacing',
+      'Contributed to cutting portfolio go-live timelines by 20% and lifting revenue 10%',
+    ],
+    tags: ['Luxury Launch', 'Performance Ads', 'MMR'],
+    officialUrl:
+      'https://www.godrejproperties.com/mumbai/residential/godrej-reserve',
+    image:
+      'https://gplwebsitecdnblob.blob.core.windows.net/godrej-cdn/Images/60b39176-56e2-49f6-b8c0-c0c673b3d7c3.webp',
+    fallbackImage: '/images/godrej-launch.jpg',
+    imagePosition: 'object-bottom',
+  },
+  {
+    id: 'godrej-horizon',
+    indexLabel: '02',
+    title: 'Godrej Horizon',
+    developer: 'Godrej Properties',
+    location: 'Dadar–Wadala, Mumbai',
+    category: 'Godrej Properties',
+    role: 'Account Manager (Secondment · Madison India)',
+    timeline: 'Sept 2023 – Present',
+    summary:
+      'End-to-end media planning, budget pacing, and executive reporting for South-Central Mumbai residences—aligning high-intent search demand with CRM qualification and site visits.',
+    primaryMetric: '1,524',
+    primaryMetricLabel: 'Sample leads',
+    isSample: true,
+    sampleNote: 'Sample project figures shown for portfolio dashboard illustration; career-wide MMR KPIs reflect verified role scope.',
+    metrics: [
+      { label: 'Leads (Sample)', value: '1,524', note: 'Illustrative export' },
+      { label: 'CPL (Sample)', value: '₹4,247', note: 'Cost Per Lead' },
+      { label: 'Go-live Speed', value: '-20%', note: 'Faster launch' },
+      { label: 'Attribution', value: 'CRM Live', note: 'Search + Meta' },
+    ],
+    goals: [
+      'Build sustained high-intent pipeline in the competitive Dadar–Wadala corridor',
+      'Improve lead quality handoff between ad platforms, call-centre, and sales',
+      'Deliver clear channel-level attribution across Search, Meta, and Portals',
+    ],
+    achievements: [
+      'Standardized campaign naming and UTM structures for cleaner CRM reporting',
+      'Balanced launch bursts with sustenance pacing to protect blended CPL efficiency',
+      'Flagged sudden CPL spikes and L2W drop-offs quickly via automated QA reporting',
+    ],
+    tags: ['South-Central', 'Media Planning', 'CRM Attribution'],
+    officialUrl:
+      'https://www.godrejproperties.com/mumbai/residential/godrej-horizon',
+    image: '/images/dashboard-skyline.jpg',
+    fallbackImage: '/images/dashboard-skyline.jpg',
+    imagePosition: 'object-[78%_bottom]',
+  },
+  {
+    id: 'godrej-city',
+    indexLabel: '03',
+    title: 'Godrej City',
+    developer: 'Godrej Properties',
+    location: 'Panvel, Navi Mumbai',
+    category: 'Godrej Properties',
+    role: 'Account Manager (Secondment · Madison India)',
+    timeline: 'Sept 2023 – Present',
+    summary:
+      'Township-scale performance marketing and conversion funnel optimization in Panvel—focused on efficient lead acquisition cost, sustained walk-in flow, and booking velocity.',
+    primaryMetric: '₹2,359',
+    primaryMetricLabel: 'Sample CPL',
+    isSample: true,
+    sampleNote: 'Sample project figures shown for portfolio dashboard illustration; career-wide MMR KPIs reflect verified role scope.',
+    metrics: [
+      { label: 'CPL (Sample)', value: '₹2,359', note: 'Cost Per Lead' },
+      { label: 'Leads (Sample)', value: '1,299', note: 'Illustrative export' },
+      { label: 'Bookings (Sample)', value: '96', note: 'CRM tally' },
+      { label: 'Revenue Lift', value: '+10%', note: 'MMR portfolio' },
+    ],
+    goals: [
+      'Scale township-level buyer volume across Navi Mumbai while keeping CPL tight',
+      'Convert digital enquiries efficiently into scheduled weekend site walk-ins',
+      'Reallocate budgets dynamically toward best-performing audience segments',
+    ],
+    achievements: [
+      'Drove strong cost efficiency in the illustrative portfolio view (₹2,359 CPL)',
+      'Aligned creative rotation and remarketing funnels to sustain booking momentum',
+      'Unified township metrics alongside other MMR launches in a single BI dashboard',
+    ],
+    tags: ['Township', 'Navi Mumbai', 'Lead-to-Booking'],
+    officialUrl:
+      'https://www.godrejproperties.com/mumbai/residential/godrej-city-panvel',
+    image:
+      'https://gplwebsitecdnblob.blob.core.windows.net/godrej-cdn/Images/ee17153e-8377-4abb-9549-1f379065d8fd.jpg',
+    fallbackImage: '/images/godrej-city.jpg',
+  },
+  {
+    id: 'godrej-mmr-plotted',
+    indexLabel: '04',
+    title: 'Godrej MMR Plotted Projects',
+    developer: 'Godrej Properties',
+    location: 'Karjat · Khalapur · MMR Region',
+    category: 'Plotted & MMR',
+    role: 'Account Manager (Secondment · Madison India)',
+    timeline: 'Sept 2023 – Present',
+    summary:
+      'Regional digital management across Godrej’s MMR plotted developments (including Woodside Estate and Hillview corridor), scaling investor and second-home demand through unified dashboards.',
+    primaryMetric: '1,850',
+    primaryMetricLabel: 'Sample leads',
+    isSample: true,
+    sampleNote: 'Sample project figures shown for portfolio dashboard illustration; career-wide MMR KPIs reflect verified role scope.',
+    metrics: [
+      { label: 'Leads (Sample)', value: '1,850', note: 'Illustrative export' },
+      { label: 'CPL (Sample)', value: '₹3,800', note: 'Cost Per Lead' },
+      { label: 'Portfolio', value: 'Multi-Site', note: 'MMR plotted' },
+      { label: 'Cost Ratio', value: '<2%', note: 'Portfolio target' },
+    ],
+    goals: [
+      'Reach second-home seekers and long-term land investors across MMR',
+      'Consolidate reporting across multiple plotted launches into one regional view',
+      'Protect spend efficiency across dispersed micro-markets and buyer intents',
+    ],
+    achievements: [
+      'Managed multi-project MMR plotted portfolio alongside flagship residential launches',
+      'Built comparative CPL and walk-in tracking views across Karjat & Khalapur clusters',
+      'Accelerated stakeholder decision-making with clear launch vs. sustenance splits',
+    ],
+    tags: ['Plotted Dev', 'MMR Region', 'Regional Strategy'],
+    officialUrl:
+      'https://www.godrejproperties.com/mumbai/plotted/godrej-woodside-estate',
+    image: '/images/plotted-mmr.jpg',
+    fallbackImage: '/images/plotted-mmr.jpg',
+    imagePosition: 'object-center',
+  },
+  {
+    id: 'mahindra-citadel',
+    indexLabel: '05',
+    title: 'Mahindra Citadel',
+    developer: 'Mahindra Lifespaces',
+    location: 'Pimpri, Pune',
+    category: 'Mahindra Lifespaces',
+    role: 'Asst. Marketing Manager – Digital',
+    timeline: 'Sept 2022 – Aug 2023',
+    summary:
+      'Full-funnel digital acquisition, YouTube & social brand building, and lead qualification optimization for Mahindra Lifespaces in Pune—contributing to 40% digital revenue growth in the Pune region.',
+    primaryMetric: '+40%',
+    primaryMetricLabel: 'Pune revenue growth',
+    isSample: false,
+    metrics: [
+      { label: 'Pune Revenue', value: '+40%', note: 'Digital growth' },
+      { label: 'Qualified Leads', value: '35%', note: 'Funnel benchmark' },
+      { label: 'Budget Saved', value: '15%', note: 'Spend optimization' },
+      { label: 'Chennai Lift', value: '+60%', note: 'Regional role scope' },
+    ],
+    goals: [
+      'Expand qualified digital demand for residential launches in Pimpri, Pune',
+      'Pair upper-funnel YouTube/social awareness with intent-driven search capture',
+      'Improve marketing spend efficiency without sacrificing walk-in volume',
+    ],
+    achievements: [
+      'Contributed to 40% digital revenue growth in Pune (60% in Chennai across role scope)',
+      'Lifted qualified lead share to 35% through sharper targeting and CRM feedback loops',
+      'Optimized overall digital media budget by 15% while scaling funnel output',
+    ],
+    tags: ['Pune Market', 'Performance', 'YouTube & Social'],
+    officialUrl:
+      'https://www.mahindralifespaces.com/residential/pune-properties/mahindra-citadel/',
+    image:
+      'https://housing-images.n7net.in/4f2250e8/ea9e105899215b48ea50aa657c2fd525/v0/large/mahindra_citadel_phase_1-pimpri-pune-mahindra_lifespaces.jpeg',
+    fallbackImage: '/images/mahindra-citadel.jpg',
+  },
+  {
+    id: 'mahindra-alcove',
+    indexLabel: '06',
+    title: 'Mahindra Alcove',
+    developer: 'Mahindra Lifespaces',
+    location: 'Chandivali, Mumbai',
+    category: 'Mahindra Lifespaces',
+    role: 'Asst. Marketing Manager – Digital',
+    timeline: 'Sept 2022 – Aug 2023',
+    summary:
+      'Digital performance, brand sustenance, and funnel-ratio optimization for Chandivali residences in Mumbai—pairing high-intent search capture with disciplined social retargeting.',
+    primaryMetric: '18–20%',
+    primaryMetricLabel: 'L2W conversion ratio',
+    isSample: false,
+    metrics: [
+      { label: 'L2W Ratio', value: '18–20%', note: 'Lead to Walk-in' },
+      { label: 'Qualified Leads', value: '35%', note: 'Role benchmark' },
+      { label: 'Budget Saved', value: '15%', note: 'Role optimization' },
+      { label: 'Market', value: 'Mumbai', note: 'Chandivali' },
+    ],
+    goals: [
+      'Sustain steady digital walk-in flow for Mumbai residences across search & social',
+      'Strengthen lead-to-walk-in (L2W) conversion quality with tight sales alignment',
+      'Reduce wasted ad spend on low-intent queries via structured negative keywords & retargeting',
+    ],
+    achievements: [
+      'Helped elevate the Lead-to-Walk-in (L2W) benchmark to 18–20% across campaigns',
+      'Paired high-intent search capture with creative social retargeting sequences',
+      'Maintained clean funnel reporting aligned to qualified lead (35%) targets',
+    ],
+    tags: ['Mumbai', 'Sustenance', 'L2W Optimization'],
+    image: '/images/mahindra-alcove.jpg',
+    fallbackImage: '/images/mahindra-alcove.jpg',
+    imagePosition: 'object-center',
+  },
+];
+
+// 4 pillars × 8 skills = 32 skills total (Performance Marketing explicitly #1!)
+export const SKILL_PILLARS: SkillPillar[] = [
+  {
+    id: 'performance',
+    title: 'Performance Marketing',
+    subtitle: 'Paid Acquisition & Revenue Scaling',
+    description:
+      'Full-funnel campaign planning, bidding, and creative testing across search, social, video, and messaging to lower Cost Per Lead (CPL) and drive bookings.',
+    icon: 'Megaphone',
+    skills: [
+      'Google Ads',
+      'Meta Ads (FB / IG)',
+      'LinkedIn Ads',
+      'YouTube Ads',
+      'Pinterest Ads',
+      'Twitter / X Ads',
+      'WhatsApp Marketing',
+      'Native Ads',
+    ],
+  },
+  {
+    id: 'analytics',
+    title: 'Data Analytics & BI',
+    subtitle: 'Executive Dashboards & Attribution',
+    description:
+      'Turning raw multi-channel ad and CRM exports into decision-ready scorecards, funnel diagnostics, and clear ROI stories for leadership.',
+    icon: 'BarChart3',
+    skills: [
+      'Power BI',
+      'Tableau',
+      'Google Analytics 4',
+      'Looker Studio',
+      'Microsoft Clarity',
+      'Advanced Excel (Macros)',
+      'SQL Basics',
+      'Funnel Cohort Analysis',
+    ],
+  },
+  {
+    id: 'ai',
+    title: 'AI & Antigravity',
+    subtitle: 'Agentic Building & Prototyping',
+    description:
+      'Using Google Antigravity, Gemini AI Studio, and low-code automation to ship reporting hubs, launch planners, and interactive tools rapidly.',
+    icon: 'Sparkles',
+    skills: [
+      'Google Antigravity',
+      'Google AI Studio',
+      'Gemini Workflows',
+      'N8N Automation',
+      'Make.com',
+      'Power Apps',
+      'Prompt Engineering',
+      'Agent Prototyping',
+    ],
+  },
+  {
+    id: 'martech',
+    title: 'MarTech & CRM',
+    subtitle: 'Operations, Routing & Strategy',
+    description:
+      'Connecting paid acquisition straight into sales pipelines with instant lead routing, budget governance, and agile launch execution across 10+ concurrent projects.',
+    icon: 'Layers',
+    skills: [
+      'Media Planning',
+      'Budget Optimization',
+      'Creative Strategy',
+      'Salesforce CRM',
+      'LeadSquared',
+      'HubSpot',
+      'Agile Project Ops',
+      '10+ Concurrent Launches',
+    ],
+  },
+];
+
+export const PROFICIENCY_METRICS: ProficiencyMetric[] = [
+  {
+    name: 'Performance Marketing',
+    level: 95,
+    label: 'Google, Meta, LinkedIn, YouTube',
+    barClass: 'bg-cobalt',
+  },
+  {
+    name: 'Project & Budget Leadership',
+    level: 94,
+    label: '10+ threads · ₹6 Cr/qtr budget',
+    barClass: 'bg-ink',
+  },
+  {
+    name: 'MarTech & CRM Automation',
+    level: 92,
+    label: 'Salesforce, LeadSquared, N8N, Make',
+    barClass: 'bg-cobalt-hover',
+  },
+  {
+    name: 'Data Analytics & Dashboards',
+    level: 90,
+    label: 'Power BI, Tableau, GA4, Excel, SQL',
+    barClass: 'bg-cobalt',
+  },
+  {
+    name: 'AI & Antigravity Workflows',
+    level: 88,
+    label: 'Antigravity, AI Studio, Gemini',
+    barClass: 'bg-secondary',
+  },
+];
+
+// High-contrast dashboard series (Cobalt #1d4ed8, Ink #0f1115, Deep Slate #4b5563, Slate #64748b)
+export const CHART_COLORS = {
+  search: '#1d4ed8',
+  meta: '#0f1115',
+  portals: '#4b5563',
+  native: '#64748b',
+  grid: '#e2e4e0',
+  axis: '#59606e',
+};
+
+export const DASHBOARD_KPIS: DashboardKpi[] = [
+  {
+    id: 'roi',
+    label: 'Illustrative ROAS / ROI',
+    value: '450%',
+    explanation: 'Return on ad spend benchmark',
+    note: 'Sample dashboard model',
+    data: [{ v: 310 }, { v: 340 }, { v: 335 }, { v: 380 }, { v: 410 }, { v: 450 }],
+    type: 'area',
+    color: CHART_COLORS.search,
+  },
+  {
+    id: 'qualified',
+    label: 'Qualified Lead Rate',
+    value: '35%',
+    explanation: 'Share passing CRM screening (18–20% L2W)',
+    note: 'Role benchmark',
+    data: [{ v: 24 }, { v: 27 }, { v: 26 }, { v: 30 }, { v: 33 }, { v: 35 }],
+    type: 'area',
+    color: CHART_COLORS.meta,
+  },
+  {
+    id: 'projects',
+    label: 'Concurrent Projects',
+    value: '10+',
+    explanation: '4 launches + 6 sustenance threads',
+    note: 'MMR & Pune scope',
+    data: [{ v: 4 }, { v: 6 }, { v: 7 }, { v: 9 }, { v: 10 }],
+    type: 'bar',
+    color: CHART_COLORS.search,
+  },
+  {
+    id: 'bookings',
+    label: 'Sample Bookings',
+    value: '453',
+    explanation: 'End-to-end CRM closed units',
+    note: 'Illustrative funnel tally',
+    data: [{ v: 58 }, { v: 74 }, { v: 88 }, { v: 108 }, { v: 125 }],
+    type: 'bar',
+    color: CHART_COLORS.portals,
+  },
+];
+
+// Note: `portals` combines Property Portals (2,085) + Native / Other (695) = 2,780 to match CHANNEL_DATA (total 13,900)
+export const TREND_DATA: TrendPoint[] = [
+  { month: 'Oct', search: 920, meta: 740, portals: 440 },
+  { month: 'Nov', search: 1080, meta: 820, portals: 500 },
+  { month: 'Dec', search: 1260, meta: 980, portals: 560 },
+  { month: 'Jan', search: 1440, meta: 1120, portals: 640 },
+  { month: 'Feb', search: 1555, meta: 1205, portals: 640 },
+];
+
+export const CHANNEL_DATA: ChannelMixItem[] = [
+  { name: 'Google Search', value: 45, leads: '6,255', color: CHART_COLORS.search },
+  { name: 'Meta Ads (FB/IG)', value: 35, leads: '4,865', color: CHART_COLORS.meta },
+  { name: 'Property Portals', value: 15, leads: '2,085', color: CHART_COLORS.portals },
+  { name: 'Native / Other', value: 5, leads: '695', color: CHART_COLORS.native },
+];
+
+export const FUNNEL_STAGES: FunnelStage[] = [
+  {
+    label: 'Raw Leads',
+    detail: 'All captured enquiries across paid channels',
+    value: 13900,
+    pct: 100,
+    color: CHART_COLORS.meta,
+  },
+  {
+    label: 'Qualified Leads',
+    detail: 'CRM-verified buyer intent (35% of raw)',
+    value: 4865,
+    pct: 35,
+    color: CHART_COLORS.search,
+  },
+  {
+    label: 'Site Walk-ins',
+    detail: 'L2W — visits completed at project site (19%)',
+    value: 2641,
+    pct: 19,
+    color: CHART_COLORS.portals,
+  },
+  {
+    label: 'Bookings',
+    detail: 'Confirmed unit sales (3.3% of raw leads)',
+    value: 453,
+    pct: 3.3,
+    color: CHART_COLORS.native,
+  },
+];
+
+// All 6 AI & Antigravity workflow modules
 export const AI_WORKFLOWS: AIWorkflowModule[] = [
   {
     id: 'antigravity-portfolio',
@@ -179,200 +598,7 @@ export const AI_WORKFLOWS: AIWorkflowModule[] = [
   },
 ];
 
-export const TOP_DASHBOARD_PROJECTS = [
-  {
-    rank: 1,
-    name: 'Godrej City',
-    location: 'Panvel, Navi Mumbai',
-    metric: '₹ 2,359 CPL',
-    delta: '96 Bookings',
-    isSample: true,
-    thumb:
-      'https://gplwebsitecdnblob.blob.core.windows.net/godrej-cdn/Images/ee17153e-8377-4abb-9549-1f379065d8fd.jpg',
-    fallback: '/images/godrej-city.jpg',
-  },
-  {
-    rank: 2,
-    name: 'Godrej Woodside & MMR Plots',
-    location: 'Karjat · Khalapur · MMR',
-    metric: '₹ 3,800 CPL',
-    delta: '1,850 Leads',
-    isSample: true,
-    thumb:
-      'https://gplwebsitecdnblob.blob.core.windows.net/godrej-cdn/Images/image-43-cmqgh9g2k0025fsph2vptgwt2.webp',
-    fallback: '/images/plotted-mmr.jpg',
-  },
-  {
-    rank: 3,
-    name: 'Godrej Horizon',
-    location: 'Dadar–Wadala, Mumbai',
-    metric: '₹ 4,247 CPL',
-    delta: '1,524 Leads',
-    isSample: true,
-    thumb:
-      'https://housing-images.n7net.in/4f2250e8/71e9bbcfdb6d01763952570e34fd1671/v0/large/godrej_horizon-wadala-mumbai-godrej_properties_ltd.jpeg',
-    fallback: '/images/dashboard-skyline.jpg',
-  },
-  {
-    rank: 4,
-    name: 'Godrej Reserve',
-    location: 'Kandivali East, Mumbai',
-    metric: '₹ 5,686 CPL',
-    delta: '2,778 Leads',
-    isSample: true,
-    thumb:
-      'https://gplwebsitecdnblob.blob.core.windows.net/godrej-cdn/Images/60b39176-56e2-49f6-b8c0-c0c673b3d7c3.webp',
-    fallback: '/images/godrej-launch.jpg',
-  },
-  {
-    rank: 5,
-    name: 'Mahindra Citadel',
-    location: 'Pimpri, Pune',
-    metric: '+40% Pune Rev',
-    delta: 'Portfolio Highlight',
-    isSample: false,
-    thumb:
-      'https://housing-images.n7net.in/4f2250e8/ea9e105899215b48ea50aa657c2fd525/v0/large/mahindra_citadel_phase_1-pimpri-pune-mahindra_lifespaces.jpeg',
-    fallback: '/images/mahindra-citadel.jpg',
-  },
-  {
-    rank: 6,
-    name: 'Mahindra Alcove',
-    location: 'Chandivali, Mumbai',
-    metric: '18–20% L2W',
-    delta: 'Portfolio Highlight',
-    isSample: false,
-    thumb:
-      'https://img.staticmb.com/mbimages/project/2022/08/22/Project-Photo-7-Mahindra-Alcove-Mumbai-5231981_345_1366.jpg',
-    fallback: '/images/mahindra-alcove.jpg',
-  },
-];
-
-export const PROJECTS: Project[] = [
-  {
-    title: 'Godrej Reserve',
-    developer: 'Godrej Properties',
-    location: 'Kandivali East, Mumbai',
-    category: 'Godrej Properties',
-    description:
-      'High-intent digital launch and sustained luxury demand generation across Google, Meta, and property portals—tracking full-funnel CPL, site walk-ins, and regional booking KPIs.',
-    impact: '2,778 leads (sample)',
-    tags: ['Luxury Launch', 'Performance Ads', 'MMR'],
-    link: '#dashboards',
-    officialUrl:
-      'https://www.godrejproperties.com/mumbai/residential/godrej-reserve',
-    image:
-      'https://gplwebsitecdnblob.blob.core.windows.net/godrej-cdn/Images/60b39176-56e2-49f6-b8c0-c0c673b3d7c3.webp',
-    fallbackImage: '/images/godrej-launch.jpg',
-  },
-  {
-    title: 'Godrej Horizon',
-    developer: 'Godrej Properties',
-    location: 'Dadar–Wadala, Mumbai',
-    category: 'Godrej Properties',
-    description:
-      'End-to-end campaign strategy, media budgeting, and reporting for South-Central Mumbai residences with disciplined lead qualification and CRM attribution.',
-    impact: '1,524 leads (sample)',
-    tags: ['South-Central', 'Media Planning', 'CRM'],
-    link: '#dashboards',
-    officialUrl:
-      'https://www.godrejproperties.com/mumbai/residential/godrej-horizon',
-    image:
-      'https://housing-images.n7net.in/4f2250e8/71e9bbcfdb6d01763952570e34fd1671/v0/large/godrej_horizon-wadala-mumbai-godrej_properties_ltd.jpeg',
-    fallbackImage: '/images/dashboard-skyline.jpg',
-  },
-  {
-    title: 'Godrej City',
-    developer: 'Godrej Properties',
-    location: 'Panvel, Navi Mumbai',
-    category: 'Godrej Properties',
-    description:
-      'Township-scale performance marketing and funnel optimization across Navi Mumbai—driving efficient CPL and strong walk-in-to-booking momentum.',
-    impact: '₹2,359 CPL · 96 bookings',
-    tags: ['Township', 'Navi Mumbai', 'Lead-to-Booking'],
-    link: '#dashboards',
-    officialUrl:
-      'https://www.godrejproperties.com/mumbai/residential/godrej-city-panvel',
-    image:
-      'https://gplwebsitecdnblob.blob.core.windows.net/godrej-cdn/Images/ee17153e-8377-4abb-9549-1f379065d8fd.jpg',
-    fallbackImage: '/images/godrej-city.jpg',
-  },
-  {
-    title: 'Godrej MMR Plotted Projects',
-    developer: 'Godrej Properties',
-    location: 'Karjat · Khalapur · MMR Region',
-    category: 'Plotted & MMR',
-    description:
-      'Regional management across Godrej’s MMR plotted developments (including Woodside Estate & Hillview corridor), scaling investor & second-home demand with unified dashboards.',
-    impact: 'Multi-Project MMR Portfolio',
-    tags: ['Plotted Dev', 'MMR Region', 'Regional Strategy'],
-    link: '#dashboards',
-    officialUrl:
-      'https://www.godrejproperties.com/mumbai/plotted/godrej-woodside-estate',
-    image:
-      'https://gplwebsitecdnblob.blob.core.windows.net/godrej-cdn/Images/image-43-cmqgh9g2k0025fsph2vptgwt2.webp',
-    fallbackImage: '/images/plotted-mmr.jpg',
-  },
-  {
-    title: 'Mahindra Citadel',
-    developer: 'Mahindra Lifespaces',
-    location: 'Pimpri, Pune',
-    category: 'Mahindra Lifespaces',
-    description:
-      'Full-funnel digital acquisition, YouTube & social presence, and lead quality optimization for Mahindra Lifespaces in Pune—contributing to 40% digital revenue growth in Pune.',
-    impact: '+40% Pune Revenue',
-    tags: ['Pune Market', 'Performance', 'YouTube'],
-    link: '#experience',
-    officialUrl:
-      'https://www.mahindralifespaces.com/residential/pune-properties/mahindra-citadel/',
-    image:
-      'https://housing-images.n7net.in/4f2250e8/ea9e105899215b48ea50aa657c2fd525/v0/large/mahindra_citadel_phase_1-pimpri-pune-mahindra_lifespaces.jpeg',
-    fallbackImage: '/images/mahindra-citadel.jpg',
-  },
-  {
-    title: 'Mahindra Alcove',
-    developer: 'Mahindra Lifespaces',
-    location: 'Chandivali, Mumbai',
-    category: 'Mahindra Lifespaces',
-    description:
-      'Digital performance, brand sustenance, and funnel-ratio improvements for Chandivali residences in Mumbai, pairing high-intent search with targeted social retargeting.',
-    impact: '18–20% L2W Benchmark',
-    tags: ['Mumbai', 'Sustenance', 'L2W Optimization'],
-    link: '#experience',
-    image:
-      'https://img.staticmb.com/mbimages/project/2022/08/22/Project-Photo-7-Mahindra-Alcove-Mumbai-5231981_345_1366.jpg',
-    fallbackImage: '/images/mahindra-alcove.jpg',
-  },
-  {
-    title: 'Antigravity AI & Analytics Suite',
-    developer: 'Personal Lab',
-    location: 'BI & Automation',
-    category: 'AI & SaaS',
-    description:
-      'Custom AI-assisted marketing prototypes, interactive BI dashboards, and CRM lead-routing pipelines built with Google Antigravity, AI Studio, N8N, and Power BI.',
-    impact: 'Agent Workflows · BI',
-    tags: ['Antigravity', 'Power BI', 'N8N'],
-    link: '#ailab',
-    image:
-      'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80',
-    fallbackImage: '/images/ai-studio.jpg',
-  },
-  {
-    title: 'Forbinary SaaS Sales & Strategy',
-    developer: 'Forbinary Technologies',
-    location: 'Mumbai · B2B',
-    category: 'AI & SaaS',
-    description:
-      'Empowered SMEs to launch branded mobile apps on a SaaS platform—driving B2B sales revenue, outreach funnels, and structured customer product feedback.',
-    impact: 'B2B Revenue · GTM',
-    tags: ['SaaS', 'B2B Sales', 'Strategy'],
-    link: '#experience',
-    image:
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
-    fallbackImage: '/images/saas-strategy.jpg',
-  },
-];
-
+// All 5 structured roles with complete highlights preserved
 export const EXPERIENCE: Experience[] = [
   {
     id: 1,
@@ -393,6 +619,7 @@ export const EXPERIENCE: Experience[] = [
     id: 2,
     role: 'Asst. Marketing Manager – Digital',
     company: 'Mahindra Lifespaces',
+    // TODO: confirm overlap dates with Amey (matches original constants.ts)
     period: 'Sept 2022 – Aug 2023',
     location: 'Mumbai (Worli)',
     description:
@@ -408,6 +635,7 @@ export const EXPERIENCE: Experience[] = [
     id: 3,
     role: 'Digital Marketing Manager',
     company: 'Xanadu Realty',
+    // TODO: confirm overlap dates with Amey (matches original constants.ts)
     period: 'Sept 2022 – Aug 2023',
     location: 'Mumbai',
     description:
@@ -442,102 +670,44 @@ export const EXPERIENCE: Experience[] = [
   },
 ];
 
-export const SKILLS: SkillCategory[] = [
+export const EDUCATION: EducationItem[] = [
   {
-    title: 'Data Analytics & BI',
-    subtitle: 'Dashboards, SQL & Attribution',
-    skills: [
-      'Power BI',
-      'Tableau',
-      'Google Analytics 4',
-      'Looker Studio',
-      'Microsoft Clarity',
-      'Advanced Excel (Macros)',
-      'SQL Basics',
-      'Funnel Cohort Analysis',
-    ],
-    icon: 'BarChart',
-    accent: 'teal',
+    id: 'dmce',
+    institution: 'Datta Meghe College of Engineering',
+    degree: 'B.E. in Mechanical Engineering',
+    period: '2012 – 2016',
   },
   {
-    title: 'AI & Antigravity',
-    subtitle: 'Agentic Building & Automation',
-    skills: [
-      'Google Antigravity',
-      'Google AI Studio',
-      'Gemini Workflows',
-      'N8N Automation',
-      'Make.com',
-      'Power Apps',
-      'Prompt Engineering',
-      'Agent Prototyping',
-    ],
-    icon: 'Sparkles',
-    accent: 'amber',
-  },
-  {
-    title: 'Ad Platforms',
-    subtitle: 'Full-Funnel Acquisition',
-    skills: [
-      'Google Ads',
-      'Meta Ads (FB / IG)',
-      'LinkedIn Ads',
-      'YouTube Ads',
-      'Pinterest Ads',
-      'Twitter / X Ads',
-      'WhatsApp Marketing',
-      'Native Ads',
-    ],
-    icon: 'Megaphone',
-    accent: 'ink',
-  },
-  {
-    title: 'Strategy & CRM',
-    subtitle: 'Execution & Revenue Ops',
-    skills: [
-      'Media Planning',
-      'Budget Optimization',
-      'Creative Strategy',
-      'Salesforce CRM',
-      'LeadSquared',
-      'HubSpot',
-      'Agile Project Ops',
-      '10+ Concurrent Launches',
-    ],
-    icon: 'TrendingUp',
-    accent: 'amber',
+    id: 'fr-agnel',
+    institution: 'Fr. Agnels Polytechnic',
+    degree: 'Diploma in Mechanical Engineering',
+    period: '2008 – 2012',
   },
 ];
 
-export const PROFICIENCY_METRICS = [
+export const QUICK_FAQS: FaqItem[] = [
   {
-    name: 'Performance Marketing',
-    level: 95,
-    colorClass: 'bg-amber-warm',
-    label: 'Google, Meta, LinkedIn',
+    id: 'availability',
+    question: 'Are you open to new roles or consulting?',
+    answer:
+      'Yes — available for Performance Marketing leadership, MarTech/CRM automation, BI dashboard architecture, and Google Antigravity workflow consulting.',
   },
   {
-    name: 'Data Analytics & Dashboards',
-    level: 90,
-    colorClass: 'bg-teal-deep',
-    label: 'Power BI, Tableau, GA4, Excel',
+    id: 'expertise',
+    question: 'What are your core strengths?',
+    answer:
+      'Full-funnel paid media (Google, Meta, LinkedIn, YouTube), executive analytics (Power BI, Tableau, GA4, SQL), and CRM automation (Salesforce, LeadSquared, N8N, Make).',
   },
   {
-    name: 'AI & Antigravity Workflows',
-    level: 88,
-    colorClass: 'bg-amber-deep',
-    label: 'Antigravity, AI Studio, N8N',
+    id: 'portfolio',
+    question: 'Which real-estate brands have you worked on?',
+    answer:
+      'Key work spans Godrej Reserve, Godrej Horizon, Godrej City, Godrej MMR Plotted Projects, Mahindra Citadel (Pune), and Mahindra Alcove (Mumbai).',
   },
   {
-    name: 'MarTech & CRM Automation',
-    level: 92,
-    colorClass: 'bg-teal-deep',
-    label: 'Salesforce, LeadSquared, Make',
-  },
-  {
-    name: 'Project & Budget Leadership',
-    level: 94,
-    colorClass: 'bg-ink',
-    label: '10+ threads · ₹6 Cr/qtr',
+    id: 'ai',
+    question: 'How do you use Google Antigravity & AI?',
+    answer:
+      'I prototype reporting hubs, automated campaign QA checks, funnel forecasting models, and interactive web tools using Antigravity and Google AI Studio.',
   },
 ];

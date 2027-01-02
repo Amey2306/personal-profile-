@@ -1,86 +1,108 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, Mail, MapPin } from 'lucide-react';
 import { PROFILE, HERO_HIGHLIGHTS } from '../constants';
-import { HeroScene3D } from './HeroScene3D';
-import { KineticMarquee } from './KineticMarquee';
+import { PortraitOrbit } from './PortraitOrbit';
 
 export const Hero: React.FC = () => {
+  const scrollTo = (e: React.MouseEvent<HTMLAnchorElement>, selector: string) => {
+    e.preventDefault();
+    const target = document.querySelector(selector);
+    if (target) {
+      window.scrollTo({
+        top: target.getBoundingClientRect().top + window.scrollY - 76,
+        behavior: 'smooth',
+      });
+    }
+  };
+
   return (
-    <>
-      <section
-        id="top"
-        className="hero-ambient relative pt-24 pb-12 lg:pt-28 lg:pb-16 overflow-x-clip"
-      >
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="grid lg:grid-cols-[1.02fr_0.98fr] gap-8 lg:gap-12 items-center lg:min-h-[calc(100svh-160px)]">
-            {/* Left: Crisp Architectural Typography */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <p className="section-label mb-5">
-                <span className="w-6 h-px bg-cobalt" />
-                {PROFILE.role}
-              </p>
+    <section
+      id="top"
+      className="relative pt-22 pb-12 sm:pt-26 sm:pb-16 lg:pt-28 lg:pb-20 border-b border-line overflow-x-clip"
+      style={{
+        backgroundImage:
+          'radial-gradient(circle at 78% 36%, color-mix(in srgb, var(--color-cobalt) 7%, transparent), transparent 48%), linear-gradient(180deg, var(--color-canvas) 0%, var(--color-canvas) 100%)',
+      }}
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-[1.02fr_1fr] gap-10 lg:gap-10 items-center">
+          {/* Left: Editorial Intro + Value Proposition + Metrics */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            className="text-center lg:text-left flex flex-col items-center lg:items-start"
+          >
+            <p className="section-label justify-center lg:justify-start mb-3.5">
+              <span className="hidden lg:inline-block w-6 h-px bg-cobalt" aria-hidden="true" />
+              {PROFILE.role}
+            </p>
 
-              <h1 className="text-5xl sm:text-6xl lg:text-[4.75rem] font-bold text-ink tracking-[-0.04em] leading-[0.96] mb-5">
-                {PROFILE.firstName}{' '}
-                <span className="font-light text-muted">{PROFILE.lastName}</span>
-              </h1>
+            <h1 className="text-4xl sm:text-5xl lg:text-[4.25rem] font-bold text-ink tracking-[-0.035em] leading-[1.03] mb-4">
+              {PROFILE.name}
+            </h1>
 
-              <p className="text-base sm:text-[17px] text-secondary leading-relaxed max-w-lg mb-8">
-                Scaling real-estate revenue across <strong className="text-ink font-semibold">10+ active launches</strong>{' '}
-                with performance marketing, BI dashboards, and Google Antigravity AI workflows.
-              </p>
+            <p className="text-base sm:text-[17px] text-secondary leading-relaxed max-w-xl mb-6">
+              {PROFILE.summary}
+            </p>
 
-              <div className="flex flex-wrap items-center gap-3 mb-10">
-                <a
-                  href="#projects"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink text-white text-xs font-medium tracking-wide hover:bg-cobalt transition-colors"
-                >
-                  View Selected Work
-                  <ArrowRight size={14} />
-                </a>
-                <a
-                  href="#analytics"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-line text-ink text-xs font-medium tracking-wide hover:border-ink/30 transition-colors"
-                >
-                  Dashboards &amp; AI
-                  <ArrowUpRight size={14} className="text-cobalt" />
-                </a>
-              </div>
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-7">
+              <a
+                href="#projects"
+                onClick={(e) => scrollTo(e, '#projects')}
+                className="inline-flex items-center gap-2 min-h-[46px] px-6 rounded-full bg-cobalt text-white text-sm font-medium hover:bg-cobalt-hover transition-colors focus-cobalt"
+              >
+                View Projects
+                <ArrowRight size={16} aria-hidden="true" />
+              </a>
+              <a
+                href="#contact"
+                onClick={(e) => scrollTo(e, '#contact')}
+                className="inline-flex items-center gap-2 min-h-[46px] px-6 rounded-full bg-surface border border-line-strong text-ink text-sm font-medium hover:border-ink transition-colors focus-cobalt"
+              >
+                <Mail size={15} className="text-cobalt" aria-hidden="true" />
+                Get in Touch
+              </a>
+            </div>
 
-              {/* Clean single-row inline metrics — zero floating clutter */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 pt-7 border-t border-line max-w-lg">
-                {HERO_HIGHLIGHTS.map((item) => (
-                  <div key={item.label}>
-                    <p className="text-xl font-bold font-mono text-ink tracking-tight">
-                      {item.value}
-                    </p>
-                    <p className="text-[11px] text-muted mt-0.5 leading-snug">
-                      {item.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
+            <div className="w-full max-w-xl pt-7 border-t border-line grid grid-cols-2 sm:grid-cols-4 gap-5 text-left">
+              {HERO_HIGHLIGHTS.map((item) => (
+                <div key={item.label}>
+                  <p className="text-2xl font-display font-bold text-ink tabular-nums tracking-tight">
+                    {item.value}
+                  </p>
+                  <p className="text-xs font-semibold text-ink mt-1 leading-snug">
+                    {item.label}
+                  </p>
+                  <p className="text-xs text-muted mt-0.5 leading-snug">
+                    {item.sublabel}
+                  </p>
+                </div>
+              ))}
+            </div>
 
-            {/* Right: Unobstructed Museum-Lit 3D Sculpture */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.85, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="relative h-[320px] sm:h-[420px] lg:h-[500px] w-full flex items-center justify-center"
-            >
-              <HeroScene3D />
-            </motion.div>
-          </div>
+            <p className="text-xs text-muted mt-6 text-center lg:text-left leading-relaxed max-w-sm lg:max-w-none">
+              <MapPin
+                size={13}
+                className="inline-block align-[-2px] mr-1.5 text-cobalt"
+                aria-hidden="true"
+              />
+              {PROFILE.location} · {PROFILE.availability}
+            </p>
+          </motion.div>
+
+          {/* Right: Circular Portrait & Orbiting Skills */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full flex items-center justify-center"
+          >
+            <PortraitOrbit />
+          </motion.div>
         </div>
-      </section>
-
-      <KineticMarquee />
-    </>
+      </div>
+    </section>
   );
 };

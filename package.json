@@ -10,16 +10,13 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@google/genai": "^1.31.0",
     "@tailwindcss/vite": "^4.2.1",
-    "@types/three": "^0.188.0",
     "framer-motion": "^12.23.25",
     "lucide-react": "^0.555.0",
     "react": "^19.2.1",
     "react-dom": "^19.2.1",
     "recharts": "^3.8.0",
-    "tailwindcss": "^4.2.1",
-    "three": "^0.188.0"
+    "tailwindcss": "^4.2.1"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",

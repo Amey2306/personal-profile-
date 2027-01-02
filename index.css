@@ -1,97 +1,170 @@
 @import "tailwindcss";
+@source not "./migrated_prompt_history";
+@source not "./.agents";
+@source not "./PROJECT.md";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  /* Strict Cohesive Palette: Obsidian + Alabaster + Single Cobalt Accent */
-  --color-white: #ffffff;
   --color-canvas: #f7f7f5;
+  --color-surface: #ffffff;
+  --color-subtle: #eff0ec;
   --color-ink: #0f1115;
-  --color-secondary: #525763;
-  --color-muted: #7c8290;
-  --color-line: #e6e6e2;
+  --color-secondary: #3f4654;
+  --color-muted: #59606e;
+  --color-line: #e2e4e0;
+  --color-line-strong: #cdd0ca;
   --color-cobalt: #1d4ed8;
   --color-cobalt-hover: #1e40af;
   --color-cobalt-soft: #eef2ff;
+  --color-cobalt-border: #c7d2fe;
+
+  --shadow-card: 0 1px 2px rgba(15, 17, 21, 0.04), 0 8px 24px -18px rgba(15, 17, 21, 0.1);
+  --shadow-elevated: 0 4px 12px rgba(15, 17, 21, 0.05), 0 24px 48px -24px rgba(15, 17, 21, 0.16);
 }
 
 @layer base {
   html {
-    background-color: #ffffff;
-    color: #0f1115;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    scroll-padding-top: 84px;
   }
 
   body {
-    @apply bg-white text-ink font-sans antialiased overflow-x-hidden;
+    @apply bg-canvas text-ink font-sans antialiased overflow-x-clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
   }
 
   ::selection {
-    background-color: #1d4ed8;
+    background-color: var(--color-cobalt);
     color: #ffffff;
   }
 }
 
 @layer components {
   .surface-card {
-    @apply bg-white border border-line rounded-2xl transition-all duration-300;
-    box-shadow: 0 1px 2px rgba(15, 17, 21, 0.03), 0 8px 24px -16px rgba(15, 17, 21, 0.08);
+    @apply bg-surface border border-line rounded-2xl transition-all duration-300;
+    box-shadow: var(--shadow-card);
   }
 
-  .surface-card-hover {
-    @apply hover:border-ink/20;
-  }
-
-  .surface-card-hover:hover {
-    box-shadow: 0 4px 12px rgba(15, 17, 21, 0.05), 0 20px 44px -20px rgba(15, 17, 21, 0.14);
+  .surface-card-elevated {
+    @apply bg-surface border border-line rounded-2xl transition-all duration-300;
+    box-shadow: var(--shadow-elevated);
   }
 
   .section-label {
-    @apply inline-flex items-center gap-2.5 text-[11px] font-mono font-medium uppercase tracking-[0.18em] text-cobalt;
+    @apply inline-flex items-center gap-2.5 text-xs font-mono font-semibold uppercase tracking-[0.14em] text-cobalt;
   }
 
-  .pill-meta {
-    @apply inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-medium bg-canvas text-secondary border border-line;
+  .pill-tag {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-subtle text-secondary;
   }
 
-  .hero-ambient {
-    background:
-      radial-gradient(circle at 76% 42%, rgba(29, 78, 216, 0.09), transparent 48%),
-      radial-gradient(circle at 20% 10%, rgba(15, 17, 21, 0.03), transparent 45%),
-      linear-gradient(180deg, #ffffff 0%, #f7f7f5 100%);
+  .focus-cobalt {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
   }
 }
 
-@keyframes marqueeScroll {
-  0% {
-    transform: translate3d(0, 0, 0);
+/* True-circular pure-CSS skill orbit around portrait (counter-rotated for upright labels) */
+@keyframes orbitRotate {
+  from {
+    transform: rotate(0deg);
   }
-  100% {
-    transform: translate3d(-50%, 0, 0);
+  to {
+    transform: rotate(360deg);
   }
 }
 
-.marquee-track {
-  width: max-content;
-  animation: marqueeScroll 32s linear infinite;
+@keyframes orbitCounterRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
 }
 
-.marquee-track:hover {
+.orbit-stage {
+  --orbit-radius: 176px;
+  position: relative;
+  width: 504px;
+  height: 448px;
+}
+
+@media (min-width: 1024px) {
+  .orbit-stage {
+    --orbit-radius: 192px;
+    width: 520px;
+    height: 484px;
+  }
+}
+
+.orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.orbit-rotor {
+  position: absolute;
+  inset: 0;
+  animation: orbitRotate 54s linear infinite;
+  will-change: transform;
+}
+
+.orbit-anchor {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--orbit-angle)) translateX(var(--orbit-radius));
+}
+
+.orbit-unspin {
+  width: 0;
+  height: 0;
+  transform: rotate(calc(-1 * var(--orbit-angle)));
+}
+
+.orbit-counter {
+  width: 0;
+  height: 0;
+  animation: orbitCounterRotate 54s linear infinite;
+  will-change: transform;
+}
+
+.orbit-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+
+.orbit-stage:hover .orbit-rotor,
+.orbit-stage:hover .orbit-counter,
+.orbit-stage:focus-within .orbit-rotor,
+.orbit-stage:focus-within .orbit-counter {
   animation-play-state: paused;
 }
 
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
-
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
+  .orbit-rotor,
+  .orbit-counter {
     animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
   }
 }
